@@ -1,0 +1,85 @@
+ * 
+    {
+    box-sizing: border-box;
+    }
+    body 
+    {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Sets the font family for the body */
+        background: #f7f9fc; /* Sets the background color of the body */
+        color: #2c3e50; /* Sets the text color for the body */
+        margin: 0; /* Removes default margin */
+        padding: 0; /* Removes default padding */
+    }
+    header 
+    {
+        background: #000000; /* Sets the background color of the header */
+        color: white; /* Sets the text color of the header */
+        padding: 16px 32px; /* Adds padding around the header */
+        text-align: center; /* Centers the text in the header */
+        font-size: 28.8px; /* Sets the font size for the header text */
+        font-weight: 700; /* Sets the font weight to bold */
+    }
+    main 
+    {
+        max-width: 1200px; /* Sets the maximum width of the main content area */
+        margin: 24px auto; /* Centers the main content area with vertical margin */
+        padding: 0 16px; /* Adds horizontal padding to the main content area */
+    }
+    section 
+    {
+        background: white; /* Sets the background color of each section */
+        border-radius: 10px; /* Rounds the corners of the section */
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow effect to the section */
+        margin-bottom: 32px; /* Adds space below each section */
+        padding: 16px 24px; /* Adds padding inside the section */
+    }
+    h2 
+    {
+        color: #000000; /* Sets the text color for section headings */
+        margin-top: 0; /* Removes the top margin for section headings */
+    }
+    label 
+    {
+        display: block; /* Makes labels block elements for better layout */
+        margin-top: 16px; /* Adds space above each label */
+    }
+    input[type="text"], input[type="number"], input[type="date"], select, textarea 
+    {
+        width: 100%; /* Sets the width of input fields to fill the container */
+        padding: 8px; /* Adds padding inside input fields */
+        border: 2px solid #000000; /* Sets a solid border for input fields */
+        border-radius: 6px; /* Rounds the corners of input fields */
+        margin-top: 8px; /* Adds space above input fields */
+    }
+    button 
+    {
+        margin-top: 16px; /* Adds space above buttons */
+        background: #000000; /* Sets the background color of buttons */
+        color: white; /* Sets the text color of buttons */
+        padding: 10px 24px; /* Adds padding inside buttons */
+        border: none; /* Removes the default border of buttons */
+        border-radius: 6px; /* Rounds the corners of buttons */
+        cursor: pointer; /* Changes the cursor to a pointer on hover */
+    }
+    button:hover 
+    {
+        background: #000000; /* Keeps the background color the same on hover */
+    }
+    table 
+    {
+        width: 100%; /* Sets the width of tables to fill the container */
+        border-collapse: collapse; /* Collapses table borders for a cleaner look */
+        margin-top: 16px; /* Adds space above tables */
+    }
+    th, td 
+    {
+        padding: 8px; /* Adds padding inside table cells */
+        border: 1px solid #ddd; /* Sets a light border for table cells */
+        text-align: left; /* Aligns text to the left in table cells */
+    }
+    th 
+    {
+        background: #e8eaf6; /* Sets a background color for table headers */
+    }
+    
+
