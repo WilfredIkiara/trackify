@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Team</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global styles for consistency */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+            margin: 0;
+            padding: 0; /* Removed body padding, handled by main-content-wrapper */
+            display: flex; /* Use flexbox for body to arrange sidebar and content */
+            flex-direction: row; /* Sidebar and content side-by-side */
+            align-items: flex-start; /* Align items to the top */
+            min-height: 100vh;
+        }
+
+        /* Sidebar specific styles */
+        .sidebar {
+            width: 250px; /* Fixed width for the sidebar */
+            background-color: #2c3e50; /* Darker blue-gray, professional look */
+            color: white;
+            position: fixed; /* Keep sidebar fixed */
+            top: 0;
+            left: 0;
+            height: 100vh; /* Full viewport height */
+            padding: 1.5rem 1rem;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            z-index: 999; /* Ensure it stays on top */
+            overflow-y: auto; /* Enable scrolling if content overflows */
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ecf0f1; /* Light gray for title */
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1; /* Allows menu to take available space */
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 0.8rem 1rem;
+            border-radius: 0.5rem;
+            color: #ecf0f1; /* Light gray for links */
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .sidebar-link:hover {
+            background-color: #34495e; /* Slightly lighter on hover */
+            color: #ffffff;
+        }
+
+        .sidebar-link.active {
+            background-color: #3b82f6; /* Blue, matching button styles */
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Main content wrapper to accommodate the sidebar */
+        .main-content-wrapper {
+            margin-left: 250px; /* Space for the fixed sidebar */
+            flex-grow: 1; /* Allows content to take remaining space */
+            padding: 1rem; /* Padding around the main content */
+            box-sizing: border-box;
+            width: calc(100% - 250px); /* Ensure content wrapper takes remaining width */
+            display: flex; /* Make it a flex container */
+            flex-direction: column; /* Stack items vertically within the wrapper */
+            align-items: center; /* Center the container within the wrapper */
+            min-height: 100vh; /* Ensure wrapper takes full height */
+        }
+
+        /* Your existing .container styles, adapted */
+        .container {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            width: 100%; /* Fill the main-content-wrapper's width */
+            max-width: 72rem; /* Retain max-width for content inside the container */
+            box-sizing: border-box;
+        }
+
+        .main-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 2rem;
+        }
+        .message-box {
+            background-color: #e0f2fe;
+            border-left: 4px solid #2196f3;
+            color: #0d47a1;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            word-break: break-all;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .message-box.hidden { display: none; }
+        .error-message {
+            background-color: #ffebee;
+            border-left: 4px solid #ef5350;
+            color: #c62828;
+        }
+        .warning-message {
+            background-color: #fffbe0;
+            border-left: 4px solid #f57f17;
+            color: #8d6e00;
+        }
+        .user-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+            gap: 1.5rem;
+        }
+        .user-card {
+            background-color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.2s ease-in-out;
+        }
+        .user-card:hover {
+            transform: translateY(-5px);
+        }
+        .user-icon {
+            font-size: 3.125rem; /* text-5xl */
+            margin-bottom: 1rem; /* mb-4 */
+            color: #3b82f6; /* text-blue-500 */
+        }
+        .user-username {
+            font-size: 1.5rem; /* text-xl */
+            font-weight: 600; /* font-semibold */
+            color: #1f2937; /* text-gray-800 */
+            margin-bottom: 0.5rem; /* mb-2 */
+        }
+        .user-email {
+            color: #4b5563; /* text-gray-600 */
+            font-size: 0.9rem; /* text-sm */
+            margin-bottom: 0.25rem; /* mb-1 */
+        }
+        .user-role {
+            display: inline-block; /* inline-block */
+            background-color: #dbeafe; /* bg-blue-100 */
+            color: #1e40af; /* text-blue-800 */
+            font-size: 0.75rem; /* text-xs */
+            font-weight: 500; /* font-medium */
+            padding: 0.25rem 0.625rem; /* px-2.5 py-0.5 */
+            border-radius: 9999px; /* rounded-full */
+            margin-top: 0.5rem; /* mt-2 */
+            text-transform: capitalize; /* capitalize */
+        }
+        .user-joined-date {
+            color: #6b7280; /* text-gray-500 */
+            font-size: 0.75rem; /* text-xs */
+            margin-top: 0.75rem; /* mt-3 */
+        }
+        .edit-user-button, .add-user-button {
+            display: block;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            margin-top: 1rem;
+            background-color: #3b82f6;
+            color: white;
+            text-align: center;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .edit-user-button:hover, .add-user-button:hover {
+            background-color: #2563eb;
+        }
+        .add-user-to-project-button {
+            display: block;
+            width: fit-content;
+            padding: 0.75rem 1.5rem;
+            margin: 1.5rem auto 0;
+            background-color: #10b981; /* Green */
+            color: white;
+            text-align: center;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .add-user-to-project-button:hover {
+            background-color: #059669;
+        }
+        .back-button {
+            display: block;
+            width: fit-content;
+            padding: 0.75rem 1.5rem;
+            margin: 1.5rem auto 0;
+            background-color: #6b7280; /* Gray */
+            color: white;
+            text-align: center;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .back-button:hover {
+            background-color: #4b5563;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 600px;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            position: relative;
+            max-height: 90vh; /* Limit height */
+            overflow-y: auto; /* Enable scrolling */
+        }
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        .modal-close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.25rem;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group select {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            color: #374151;
+            box-sizing: border-box;
+        }
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+        .form-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        .form-buttons button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border: none;
+        }
+        .form-buttons .submit-button {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .form-buttons .submit-button:hover {
+            background-color: #2563eb;
+        }
+        .form-buttons .cancel-button {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+        .form-buttons .cancel-button:hover {
+            background-color: #d1d5db;
+        }
+
+        /* User Projects/Tasks List in Modal */
+        .modal-section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+        }
+        .user-project-item, .user-task-item {
+            background-color: #f9fafb;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+        .remove-button {
+            background-color: #ef4444; /* Red */
+            color: white;
+            border: none;
+            padding: 0.3rem 0.6rem;
+            border-radius: 0.3rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background-color 0.2s ease;
+        }
+        .remove-button:hover {
+            background-color: #dc2626;
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative; /* Make it flow with content on small screens */
+                padding: 1rem;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                flex-direction: row; /* Stack items horizontally */
+                justify-content: space-around; /* Distribute links evenly */
+                flex-wrap: wrap; /* Allow links to wrap */
+            }
+            .sidebar-header {
+                display: none; /* Hide title on small screens to save space */
+            }
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+            .sidebar-menu li {
+                margin: 0.25rem;
+            }
+            .sidebar-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.85rem;
+            }
+            .main-content-wrapper {
+                margin-left: 0; /* No margin needed if sidebar is not fixed */
+                width: 100%; /* Full width on small screens */
+                padding-top: 0; /* Adjust if sidebar is at top */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation HTML -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">Trackify</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/myProjects" class="sidebar-link">Projects</a></li>
+            <li><a href="/users" class="sidebar-link">Team Members</a></li>
+            <li><a href="/myGoals" class="sidebar-link">Goals</a></li>
+            <li><a href="/myTasks" class="sidebar-link">Tasks</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-content-wrapper">
+        <div class="container">
+            <h1 class="main-heading">Project Team Members</h1>
+
+            <button id="addUserToProjectBtn" class="add-user-to-project-button">
+                Add User to Project
+            </button>
+
+            <div id="loadingMessage" class="message-box">
+                Loading team members...
+            </div>
+            <div id="errorMessage" class="message-box error-message hidden">
+                Failed to load team members. Please try again.
+            </div>
+
+            <div id="userCardsContainer" class="user-cards-container">
+                <!-- User cards will be dynamically inserted here -->
+            </div>
+
+            <button id="backButton" class="back-button">Back to Projects</button>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="editUserModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-button" id="closeEditUserModal">&times;</button>
+            <h2 class="modal-title">Edit User Details</h2>
+            <form id="editUserForm">
+                <input type="hidden" id="editUserId">
+                <div class="form-group">
+                    <label for="editUsername">Username</label>
+                    <input type="text" id="editUsername" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="editRole">Role</label>
+                    <select id="editRole" name="role">
+                        <option value="member">Member</option>
+                        <option value="manager">Manager</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+                <h3 class="modal-section-title">Assigned Projects</h3>
+                <div id="assignedProjectsList">
+                    <!-- Assigned projects will be listed here -->
+                    <p class="message-box warning-message" id="noAssignedProjectsMsg">No projects assigned.</p>
+                </div>
+
+                <h3 class="modal-section-title">Assigned Tasks</h3>
+                <div id="assignedTasksList">
+                    <!-- Assigned tasks will be listed here -->
+                    <p class="message-box warning-message" id="noAssignedTasksMsg">No tasks assigned.</p>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="submit-button">Save Changes</button>
+                    <button type="button" class="cancel-button" id="cancelEditUserModal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add User to Project Modal -->
+    <div id="addUserToProjectModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-button" id="closeAddUserToProjectModal">&times;</button>
+            <h2 class="modal-title">Add User to Project</h2>
+            <form id="addUserToProjectForm">
+                <div class="form-group">
+                    <label for="selectUser">Select Existing User (or create new)</label>
+                    <select id="selectUser" name="userId">
+                        <option value="">-- Select or Create New User --</option>
+                        <!-- Existing users will be populated here -->
+                    </select>
+                </div>
+                <div class="form-group" id="newUserFields" style="display: none;">
+                    <label for="newUsername">New Username</label>
+                    <input type="text" id="newUsername" name="newUsername">
+                    <label for="newUserEmail" style="margin-top: 0.5rem;">New Email</label>
+                    <input type="email" id="newUserEmail" name="newUserEmail">
+                    <label for="newUserRole" style="margin-top: 0.5rem;">New User Role</label>
+                    <select id="newUserRole" name="newUserRole">
+                        <option value="member">Member</option>
+                        <option value="manager">Manager</option>
+                    </select>
+                    <p style="font-size: 0.8rem; color: #6b7280; margin-top: 0.5rem;">Only 'admin' users can be created via signup. Other roles are added to projects.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectProject">Select Project</label>
+                    <select id="selectProject" name="projectId" required>
+                        <option value="">-- Select a Project --</option>
+                        <!-- Projects will be populated here -->
+                    </select>
+                </div>
+
+                <h3 class="modal-section-title">Assign Goals/Tasks (Optional)</h3>
+                <div class="form-group">
+                    <label for="assignGoal">Assign Existing Goal</label>
+                    <select id="assignGoal" name="goalId">
+                        <option value="">None</option>
+                        <!-- Goals for selected project will be populated here -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="assignTask">Assign Existing Task</label>
+                    <select id="assignTask" name="taskId">
+                        <option value="">None</option>
+                        <!-- Tasks for selected project will be populated here -->
+                    </select>
+                </div>
+                <p style="font-size: 0.8rem; color: #6b7280; margin-top: 0.5rem;">Note: New goals/tasks should be created on the project details page.</p>
+
+                <div class="form-buttons">
+                    <button type="submit" class="submit-button">Add User to Project</button>
+                    <button type="button" class="cancel-button" id="cancelAddUserToProjectModal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3000'; // Your Node.js server URL
+
+        // --- DOM Elements ---
+        const userCardsContainer = document.getElementById('userCardsContainer');
+        const loadingMessage = document.getElementById('loadingMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const backButton = document.getElementById('backButton');
+        const addUserToProjectBtn = document.getElementById('addUserToProjectBtn');
+
+        // Edit User Modal Elements
+        const editUserModal = document.getElementById('editUserModal');
+        const closeEditUserModalBtn = document.getElementById('closeEditUserModal');
+        const cancelEditUserModalBtn = document.getElementById('cancelEditUserModal');
+        const editUserForm = document.getElementById('editUserForm');
+        const editUserIdInput = document.getElementById('editUserId');
+        const editUsernameInput = document.getElementById('editUsername');
+        const editEmailInput = document.getElementById('editEmail');
+        const editRoleSelect = document.getElementById('editRole');
+        const assignedProjectsList = document.getElementById('assignedProjectsList');
+        const noAssignedProjectsMsg = document.getElementById('noAssignedProjectsMsg');
+        const assignedTasksList = document.getElementById('assignedTasksList');
+        const noAssignedTasksMsg = document.getElementById('noAssignedTasksMsg');
+
+        // Add User to Project Modal Elements
+        const addUserToProjectModal = document.getElementById('addUserToProjectModal');
+        const closeAddUserToProjectModalBtn = document.getElementById('closeAddUserToProjectModal');
+        const cancelAddUserToProjectModalBtn = document.getElementById('cancelAddUserToProjectModal');
+        const addUserToProjectForm = document.getElementById('addUserToProjectForm');
+        const selectUserSelect = document.getElementById('selectUser');
+        const newUserFieldsDiv = document.getElementById('newUserFields');
+        const newUsernameInput = document.getElementById('newUsername');
+        const newUserEmailInput = document.getElementById('newUserEmail');
+        const newUserRoleSelect = document.getElementById('newUserRole');
+        const selectProjectSelect = document.getElementById('selectProject');
+        const assignGoalSelect = document.getElementById('assignGoal');
+        const assignTaskSelect = document.getElementById('assignTask');
+
+        // --- Mock Data (Expanded for demonstration) ---
+        let MOCK_USERS = [
+            { _id: 'user1', username: 'Alice Smith', email: 'alice.s@example.com', role: 'manager' },
+            { _id: 'user2', username: 'Bob Johnson', email: 'bob.j@example.com', role: 'member' },
+            { _id: 'user3', username: 'Charlie Brown', email: 'charlie.b@example.com', role: 'admin' },
+            { _id: 'user4', username: 'Diana Prince', email: 'diana.p@example.com', role: 'member' }
+        ];
+
+        let MOCK_PROJECTS = [
+            { _id: 'proj1', name: 'Website Redesign', description: 'UX overhaul', status: 'In Progress', manager: { _id: 'user1', username: 'Alice Smith' } },
+            { _id: 'proj2', name: 'Mobile App Dev', description: 'New iOS/Android app', status: 'Not Started', manager: { _id: 'user3', username: 'Charlie Brown' } },
+            { _id: 'proj3', name: 'Internal Tool', description: 'Automate data entry', status: 'Completed', manager: { _id: 'user1', username: 'Alice Smith' } }
+        ];
+
+        let MOCK_GOALS = [
+            { _id: 'goal1', title: 'Complete UI/UX Design', projectId: 'proj1', assignedTo: { _id: 'user1', username: 'Alice Smith' } },
+            { _id: 'goal2', title: 'Develop Frontend Core', projectId: 'proj1', assignedTo: { _id: 'user2', username: 'Bob Johnson' } },
+            { _id: 'goal3', title: 'Set up Backend', projectId: 'proj1', assignedTo: { _id: 'user3', username: 'Charlie Brown' } },
+            { _id: 'goal4', title: 'Integrate Payments', projectId: 'proj2', assignedTo: { _id: 'user4', username: 'Diana Prince' } }
+        ];
+
+        let MOCK_TASKS = [
+            { _id: 'task1', title: 'Wireframe Homepage', projectId: 'proj1', goalId: { _id: 'goal1', title: 'Complete UI/UX Design' }, assignedTo: { _id: 'user4', username: 'Diana Prince' }, status: 'Done' },
+            { _id: 'task2', title: 'Design Color Palette', projectId: 'proj1', goalId: { _id: 'goal1', title: 'Complete UI/UX Design' }, assignedTo: { _id: 'user1', username: 'Alice Smith' }, status: 'In Progress' },
+            { _id: 'task3', title: 'Implement User Reg Form', projectId: 'proj1', goalId: { _id: 'goal2', title: 'Develop Frontend Core' }, assignedTo: { _id: 'user2', username: 'Bob Johnson' }, status: 'To Do' },
+            { _id: 'task4', title: 'Database Schema', projectId: 'proj1', goalId: { _id: 'goal3', title: 'Set up Backend' }, assignedTo: { _id: 'user3', username: 'Charlie Brown' }, status: 'Done' },
+            { _id: 'task5', title: 'Research Payment APIs', projectId: 'proj2', goalId: { _id: 'goal4', title: 'Integrate Payments' }, assignedTo: { _id: 'user4', username: 'Diana Prince' }, status: 'To Do' }
+        ];
+
+        // --- Utility Functions ---
+
+        function displayStatusMessage(element, message, isError = false, isWarning = false) {
+            element.textContent = message;
+            element.classList.remove('hidden', 'error-message', 'warning-message');
+            element.classList.add('message-box');
+            if (isError) { element.classList.add('error-message'); }
+            else if (isWarning) { element.classList.add('warning-message'); }
+        }
+
+        function hideStatusMessage(element) {
+            element.classList.add('hidden');
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        }
+
+        function populateSelect(selectElement, items, valueKey, textKey, defaultValue = '', includeNoneOption = false) {
+            selectElement.innerHTML = '';
+            if (includeNoneOption) {
+                const noneOption = document.createElement('option');
+                noneOption.value = '';
+                noneOption.textContent = '-- Select --';
+                selectElement.appendChild(noneOption);
+            }
+            items.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item[valueKey];
+                option.textContent = item[textKey];
+                if (item[valueKey] === defaultValue) {
+                    option.selected = true;
+                }
+                selectElement.appendChild(option);
+            });
+        }
+
+        // --- User Card Rendering ---
+
+        function createUserCard(user) {
+            const card = document.createElement('div');
+            card.className = 'user-card';
+
+            const userIcon = document.createElement('div');
+            userIcon.className = 'user-icon';
+            userIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                </svg>`;
+            card.appendChild(userIcon);
+
+            const username = document.createElement('h3');
+            username.className = 'user-username';
+            username.textContent = user.username;
+            card.appendChild(username);
+
+            const email = document.createElement('p');
+            email.className = 'user-email';
+            email.textContent = user.email;
+            card.appendChild(email);
+
+            const role = document.createElement('span');
+            role.className = 'user-role';
+            role.textContent = user.role;
+            card.appendChild(role);
+
+            if (user.createdAt) {
+                const createdAt = document.createElement('p');
+                createdAt.className = 'user-joined-date';
+                createdAt.textContent = `Joined: ${formatDate(user.createdAt)}`;
+                card.appendChild(createdAt);
+            }
+
+            const editButton = document.createElement('button');
+            editButton.className = 'edit-user-button';
+            editButton.textContent = 'Edit Details';
+            editButton.onclick = () => openEditUserModal(user._id);
+            card.appendChild(editButton);
+
+            return card;
+        }
+
+        function renderUsers(users) {
+            userCardsContainer.innerHTML = '';
+            if (users.length === 0) {
+                userCardsContainer.innerHTML = '<p class="message-box warning-message">No team members found.</p>';
+            } else {
+                users.forEach(user => {
+                    const userCard = createUserCard(user);
+                    userCardsContainer.appendChild(userCard);
+                });
+            }
+        }
+
+        // --- Modal Control Functions ---
+        function openModal(modalElement) {
+            modalElement.classList.add('active');
+        }
+
+        function closeModal(modalElement) {
+            modalElement.classList.remove('active');
+        }
+
+        // --- Edit User Modal Functions ---
+        function openEditUserModal(userId) {
+            const user = MOCK_USERS.find(u => u._id === userId);
+            if (!user) {
+                alert('User not found!');
+                return;
+            }
+
+            editUserIdInput.value = user._id;
+            editUsernameInput.value = user.username;
+            editEmailInput.value = user.email;
+            populateSelect(editRoleSelect, [{ value: 'member', text: 'Member' }, { value: 'manager', text: 'Manager' }, { value: 'admin', text: 'Admin' }], 'value', 'text', user.role);
+
+            // Display assigned projects and tasks for this user
+            renderAssignedProjects(user._id);
+            renderAssignedTasks(user._id);
+
+            openModal(editUserModal);
+        }
+
+        function renderAssignedProjects(userId) {
+            assignedProjectsList.innerHTML = '';
+            const userProjects = MOCK_PROJECTS.filter(proj =>
+                (proj.manager && proj.manager._id === userId) ||
+                (proj.teamMembers && proj.teamMembers.some(member => member._id === userId))
+            );
+
+            if (userProjects.length === 0) {
+                noAssignedProjectsMsg.style.display = 'block';
+            } else {
+                noAssignedProjectsMsg.style.display = 'none';
+                userProjects.forEach(proj => {
+                    const div = document.createElement('div');
+                    div.className = 'user-project-item';
+                    div.innerHTML = `<span>${proj.name} (${proj.status})</span>
+                                     <button class="remove-button" data-type="project" data-user-id="${userId}" data-item-id="${proj._id}">Remove</button>`;
+                    assignedProjectsList.appendChild(div);
+                });
+            }
+        }
+
+        function renderAssignedTasks(userId) {
+            assignedTasksList.innerHTML = '';
+            const userTasks = MOCK_TASKS.filter(task => task.assignedTo && task.assignedTo._id === userId);
+
+            if (userTasks.length === 0) {
+                noAssignedTasksMsg.style.display = 'block';
+            } else {
+                noAssignedTasksMsg.style.display = 'none';
+                userTasks.forEach(task => {
+                    const div = document.createElement('div');
+                    div.className = 'user-task-item';
+                    div.innerHTML = `<span>${task.title} (Project: ${task.projectId}, Goal: ${task.goalId ? task.goalId.title : 'N/A'})</span>
+                                     <button class="remove-button" data-type="task" data-user-id="${userId}" data-item-id="${task._id}">Remove</button>`;
+                    assignedTasksList.appendChild(div);
+                });
+            }
+        }
+
+        // --- Add User to Project Modal Functions ---
+        async function openAddUserToProjectModal() {
+            // Reset form
+            addUserToProjectForm.reset();
+            newUserFieldsDiv.style.display = 'none';
+            newUsernameInput.required = false;
+            newUserEmailInput.required = false;
+
+            // Populate existing users
+            populateSelect(selectUserSelect, MOCK_USERS, '_id', 'username', '', true);
+
+            // Populate projects
+            populateSelect(selectProjectSelect, MOCK_PROJECTS, '_id', 'name', '', true);
+
+            // Clear goals/tasks dropdowns initially
+            assignGoalSelect.innerHTML = '<option value="">None</option>';
+            assignTaskSelect.innerHTML = '<option value="">None</option>';
+
+            openModal(addUserToProjectModal);
+        }
+
+        // --- Event Listeners ---
+        closeEditUserModalBtn.addEventListener('click', () => closeModal(editUserModal));
+        cancelEditUserModalBtn.addEventListener('click', () => closeModal(editUserModal));
+        editUserModal.addEventListener('click', (e) => { // Close when clicking outside modal content
+            if (e.target === editUserModal) closeModal(editUserModal);
+        });
+
+        closeAddUserToProjectModalBtn.addEventListener('click', () => closeModal(addUserToProjectModal));
+        cancelAddUserToProjectModalBtn.addEventListener('click', () => closeModal(addUserToProjectModal));
+        addUserToProjectModal.addEventListener('click', (e) => { // Close when clicking outside modal content
+            if (e.target === addUserToProjectModal) closeModal(addUserToProjectModal);
+        });
+
+        addUserToProjectBtn.addEventListener('click', openAddUserToProjectModal);
+
+        backButton.addEventListener('click', () => {
+            window.location.href = '/myProjects'; // Redirects to the project dashboard
+        });
+
+        // Toggle new user fields based on selectUser selection
+        selectUserSelect.addEventListener('change', (event) => {
+            if (event.target.value === '') { // Option to create new user selected
+                newUserFieldsDiv.style.display = 'block';
+                newUsernameInput.required = true;
+                newUserEmailInput.required = true;
+            } else {
+                newUserFieldsDiv.style.display = 'none';
+                newUsernameInput.required = false;
+                newUserEmailInput.required = false;
+            }
+        });
+
+        // Populate goals and tasks based on selected project
+        selectProjectSelect.addEventListener('change', () => {
+            const selectedProjectId = selectProjectSelect.value;
+            if (selectedProjectId) {
+                const goalsForProject = MOCK_GOALS.filter(g => g.projectId === selectedProjectId);
+                populateSelect(assignGoalSelect, goalsForProject, '_id', 'title', '', true);
+
+                const tasksForProject = MOCK_TASKS.filter(t => t.projectId === selectedProjectId);
+                populateSelect(assignTaskSelect, tasksForProject, '_id', 'title', '', true);
+            } else {
+                assignGoalSelect.innerHTML = '<option value="">None</option>';
+                assignTaskSelect.innerHTML = '<option value="">None</option>';
+            }
+        });
+
+        // --- Form Submission Handlers (using mock data updates) ---
+
+        editUserForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const userId = editUserIdInput.value;
+            const updatedUsername = editUsernameInput.value;
+            const updatedEmail = editEmailInput.value;
+            const updatedRole = editRoleSelect.value;
+
+            const userIndex = MOCK_USERS.findIndex(u => u._id === userId);
+            if (userIndex !== -1) {
+                MOCK_USERS[userIndex].username = updatedUsername;
+                MOCK_USERS[userIndex].email = updatedEmail;
+                MOCK_USERS[userIndex].role = updatedRole;
+                alert(`User ${updatedUsername} details updated (mock data).`);
+                closeModal(editUserModal);
+                renderUsers(MOCK_USERS); // Re-render all user cards
+            } else {
+                alert('Error: User not found in mock data.');
+            }
+        });
+
+        // Handle removal of project/task from user in edit modal (mock data)
+        editUserModal.addEventListener('click', (event) => {
+            if (event.target.classList.contains('remove-button')) {
+                const type = event.target.dataset.type;
+                const userId = event.target.dataset.userId;
+                const itemId = event.target.dataset.itemId;
+
+                if (confirm(`Are you sure you want to remove this ${type}?`)) {
+                    if (type === 'project') {
+                        // For simplicity, remove user from project's teamMembers/manager
+                        // In a real app, this would be a more complex backend update
+                        MOCK_PROJECTS.forEach(proj => {
+                            if (proj._id === itemId) {
+                                if (proj.manager && proj.manager._id === userId) {
+                                    proj.manager = null; // Or assign to a default manager
+                                }
+                                if (proj.teamMembers) {
+                                    proj.teamMembers = proj.teamMembers.filter(member => member._id !== userId);
+                                }
+                            }
+                        });
+                        alert(`Project ${itemId} removed from user's association (mock data).`);
+                    } else if (type === 'task') {
+                        // Remove task's assignedTo for this user
+                        const taskIndex = MOCK_TASKS.findIndex(t => t._id === itemId);
+                        if (taskIndex !== -1 && MOCK_TASKS[taskIndex].assignedTo._id === userId) {
+                            MOCK_TASKS[taskIndex].assignedTo = null; // Unassign
+                            alert(`Task ${itemId} unassigned from user (mock data).`);
+                        }
+                    }
+                    // Re-render the lists in the modal
+                    renderAssignedProjects(userId);
+                    renderAssignedTasks(userId);
+                    renderUsers(MOCK_USERS); // Re-render main user list if roles/associations affect card display
+                }
+            }
+        });
+
+
+        addUserToProjectForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const selectedUserId = selectUserSelect.value;
+            const selectedProjectId = selectProjectSelect.value;
+            const selectedGoalId = assignGoalSelect.value;
+            const selectedTaskId = assignTaskSelect.value;
+
+            let targetUser = null;
+
+            if (selectedUserId === '') { // Creating a new user
+                const newUsername = newUsernameInput.value;
+                const newUserEmail = newUserEmailInput.value;
+                const newUserRole = newUserRoleSelect.value;
+
+                if (!newUsername || !newUserEmail) {
+                    alert('Please provide username and email for the new user.');
+                    return;
+                }
+                if (newUserRole === 'admin') {
+                    alert('Only "admin" users can be created via signup. Please select "member" or "manager" for project assignment.');
+                    return;
+                }
+
+                targetUser = {
+                    _id: 'newuser' + Date.now(), // Mock ID
+                    username: newUsername,
+                    email: newUserEmail,
+                    role: newUserRole,
+                    createdAt: new Date().toISOString()
+                };
+                MOCK_USERS.push(targetUser); // Add new user to mock data
+            } else {
+                targetUser = MOCK_USERS.find(u => u._id === selectedUserId);
+            }
+
+            if (!targetUser) {
+                alert('Error: Could not find or create user.');
+                return;
+            }
+
+            // Assign user to project's teamMembers
+            const project = MOCK_PROJECTS.find(p => p._id === selectedProjectId);
+            if (project) {
+                if (!project.teamMembers) {
+                    project.teamMembers = [];
+                }
+                if (!project.teamMembers.some(member => member._id === targetUser._id)) {
+                    project.teamMembers.push({ _id: targetUser._id, username: targetUser.username });
+                    alert(`${targetUser.username} added to project "${project.name}" (mock data).`);
+                } else {
+                    alert(`${targetUser.username} is already a member of project "${project.name}".`);
+                }
+            } else {
+                alert('Error: Selected project not found.');
+                return;
+            }
+
+            // Assign user to goal (if selected)
+            if (selectedGoalId) {
+                const goal = MOCK_GOALS.find(g => g._id === selectedGoalId && g.projectId === selectedProjectId);
+                if (goal) {
+                    goal.assignedTo = { _id: targetUser._id, username: targetUser.username };
+                    alert(`${targetUser.username} assigned to goal "${goal.title}" (mock data).`);
+                } else {
+                    alert('Warning: Selected goal not found or not part of selected project.');
+                }
+            }
+
+            // Assign user to task (if selected)
+            if (selectedTaskId) {
+                const task = MOCK_TASKS.find(t => t._id === selectedTaskId && t.projectId === selectedProjectId);
+                if (task) {
+                    task.assignedTo = { _id: targetUser._id, username: targetUser.username };
+                    alert(`${targetUser.username} assigned to task "${task.title}" (mock data).`);
+                } else {
+                    alert('Warning: Selected task not found or not part of selected project.');
+                }
+            }
+
+            closeModal(addUserToProjectModal);
+            renderUsers(MOCK_USERS); // Re-render all user cards to reflect changes
+        });
+
+
+        // --- Initialization ---
+        window.onload = () => {
+            // Initial render of users
+            renderUsers(MOCK_USERS);
+        };
+    </script>
+</body>
+</html>

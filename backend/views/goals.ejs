@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Goals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global styles for consistency */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+            margin: 0;
+            padding: 0; /* Removed body padding, handled by main-content-wrapper */
+            display: flex; /* Use flexbox for body to arrange sidebar and content */
+            flex-direction: row; /* Sidebar and content side-by-side */
+            align-items: flex-start; /* Align items to the top */
+            min-height: 100vh;
+        }
+
+        /* Sidebar specific styles */
+        .sidebar {
+            width: 250px; /* Fixed width for the sidebar */
+            background-color: #2c3e50; /* Darker blue-gray, professional look */
+            color: white;
+            position: fixed; /* Keep sidebar fixed */
+            top: 0;
+            left: 0;
+            height: 100vh; /* Full viewport height */
+            padding: 1.5rem 1rem;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            z-index: 999; /* Ensure it stays on top */
+            overflow-y: auto; /* Enable scrolling if content overflows */
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ecf0f1; /* Light gray for title */
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1; /* Allows menu to take available space */
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 0.8rem 1rem;
+            border-radius: 0.5rem;
+            color: #ecf0f1; /* Light gray for links */
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .sidebar-link:hover {
+            background-color: #34495e; /* Slightly lighter on hover */
+            color: #ffffff;
+        }
+
+        .sidebar-link.active {
+            background-color: #3b82f6; /* Blue, matching button styles */
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Main content wrapper to accommodate the sidebar */
+        .main-content-wrapper {
+            margin-left: 250px; /* Space for the fixed sidebar */
+            flex-grow: 1; /* Allows content to take remaining space */
+            padding: 1rem; /* Padding around the main content */
+            box-sizing: border-box;
+            width: calc(100% - 250px); /* Ensure content wrapper takes remaining width */
+            display: flex; /* Make it a flex container */
+            flex-direction: column; /* Stack items vertically within the wrapper */
+            align-items: center; /* Center the container within the wrapper */
+            min-height: 100vh; /* Ensure wrapper takes full height */
+        }
+
+        /* Your existing .container styles, adapted */
+        .container {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            width: 100%; /* Fill the main-content-wrapper's width */
+            max-width: 72rem; /* Retain max-width for content inside the container */
+            box-sizing: border-box;
+            /* margin: 2rem; */
+        }
+
+        .main-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 2rem;
+        }
+        .message-box {
+            background-color: #e0f2fe;
+            border-left: 4px solid #2196f3;
+            color: #0d47a1;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            word-break: break-all;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .message-box.hidden { display: none; }
+        .error-message {
+            background-color: #ffebee;
+            border-left: 4px solid #ef5350;
+            color: #c62828;
+        }
+        .warning-message {
+            background-color: #fffbe0;
+            border-left: 4px solid #f57f17;
+            color: #8d6e00;
+        }
+        .goals-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid for goals */
+            gap: 1.5rem;
+        }
+        .goal-card {
+            background-color: #ffffff;
+            padding: 1.5rem;
+            margin: .8rem ;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease-in-out;
+        }
+        .goal-card:hover {
+            transform: translateY(-5px);
+        }
+        .goal-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        .goal-card p {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+        .goal-card .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.75rem;
+            text-transform: uppercase;
+        }
+        /* Status colors - consistent with projectDetails.ejs */
+        .status-not-started { background-color: #e0e7ff; color: #4338ca; } /* Indigo-100, Indigo-800 */
+        .status-in-progress { background-color: #dbeafe; color: #1e40af; } /* Blue-100, Blue-800 */
+        .status-completed { background-color: #dcfce7; color: #166534; } /* Green-100, Green-800 */
+
+        .goal-card .assigned-info {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+        .goal-card .due-date-info {
+            font-size: 0.8rem;
+            color: #9ca3af;
+            margin-top: 0.5rem;
+        }
+        .update-status-button {
+            display: block;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            margin-top: 1rem;
+            background-color: #3b82f6; /* Blue */
+            color: white;
+            text-align: center;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .update-status-button:hover {
+            background-color: #2563eb;
+        }
+        .update-status-button.completed {
+            background-color: #d1d5db; /* Gray out if completed */
+            cursor: not-allowed;
+        }
+        .update-status-button.completed:hover {
+            background-color: #9ca3af;
+        }
+        .add-goal-button {
+            display: block;
+            width: fit-content;
+            padding: 0.75rem 1.5rem;
+            margin: 1.5rem auto 0;
+            background-color: #10b981; /* Green */
+            color: white;
+            text-align: center;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .add-goal-button:hover {
+            background-color: #059669;
+        }
+        .back-button {
+            display: block;
+            width: fit-content;
+            padding: 0.75rem 1.5rem;
+            margin: 1.5rem auto 0;
+            background-color: #6b7280; /* Gray */
+            color: white;
+            text-align: center;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .back-button:hover {
+            background-color: #4b5563;
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative; /* Make it flow with content on small screens */
+                padding: 1rem;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                flex-direction: row; /* Stack items horizontally */
+                justify-content: space-around; /* Distribute links evenly */
+                flex-wrap: wrap; /* Allow links to wrap */
+            }
+            .sidebar-header {
+                display: none; /* Hide title on small screens to save space */
+            }
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+            .sidebar-menu li {
+                margin: 0.25rem;
+            }
+            .sidebar-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.85rem;
+            }
+            .main-content-wrapper {
+                margin-left: 0; /* No margin needed if sidebar is not fixed */
+                width: 100%; /* Full width on small screens */
+                padding-top: 0; /* Adjust if sidebar is at top */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation HTML -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">Trackify</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/myProjects" class="sidebar-link">Projects</a></li>
+            <li><a href="/users" class="sidebar-link">Team Members</a></li>
+            <li><a href="/myGoals" class="sidebar-link">Goals</a></li>
+            <li><a href="/myTasks" class="sidebar-link">Tasks</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-content-wrapper">
+        <div class="container">
+            <h1 class="main-heading">Project Goals</h1>
+
+            <button id="addGoalBtn" class="add-goal-button">Add New Goal</button>
+
+            <div id="loadingMessage" class="message-box">
+                Loading goals...
+            </div>
+            <div id="errorMessage" class="message-box error-message hidden">
+                Failed to load goals. Please try again.
+            </div>
+
+            <div id="goalsCardsContainer" class="goals-cards-container">
+                <!-- Goal cards will be dynamically inserted here -->
+            </div>
+
+            <button id="backButton" class="back-button">Back to Project Details</button>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3000'; // Your Node.js server URL
+
+        // Mock Data
+        const MOCK_GOALS = [
+            {
+                _id: 'goal1',
+                title: 'Complete Phase 1 UI/UX Design',
+                description: 'Finalize all wireframes and high-fidelity mockups for the initial release.',
+                status: 'In Progress',
+                dueDate: '2024-07-31',
+                assignedTo: { _id: 'user1', username: 'Alice Smith' },
+                projectId: 'proj1'
+            },
+            {
+                _id: 'goal2',
+                title: 'Develop Core Backend APIs',
+                description: 'Implement all necessary API endpoints for user management, project creation, and task handling.',
+                status: 'Not Started',
+                dueDate: '2024-08-15',
+                assignedTo: { _id: 'user2', username: 'Bob Johnson' },
+                projectId: 'proj1'
+            },
+            {
+                _id: 'goal3',
+                title: 'Integrate Payment Gateway',
+                description: 'Set up and test Stripe integration for subscription payments.',
+                status: 'Completed',
+                dueDate: '2024-06-30',
+                assignedTo: { _id: 'user3', username: 'Charlie Brown' },
+                projectId: 'proj2'
+            },
+            {
+                _id: 'goal4',
+                title: 'Perform Security Audit',
+                description: 'Conduct a comprehensive security audit of the entire application.',
+                status: 'In Progress',
+                dueDate: '2024-08-20',
+                assignedTo: { _id: 'user1', username: 'Alice Smith' },
+                projectId: 'proj2'
+            }
+        ];
+
+        const MOCK_USERS = [
+            { _id: 'user1', username: 'Alice Smith', email: 'alice.s@example.com', role: 'manager' },
+            { _id: 'user2', username: 'Bob Johnson', email: 'bob.j@example.com', role: 'member' },
+            { _id: 'user3', username: 'Charlie Brown', email: 'charlie.b@example.com', role: 'admin' },
+            { _id: 'user4', username: 'Diana Prince', email: 'diana.p@example.com', role: 'member' }
+        ];
+
+        // DOM Elements
+        const goalsCardsContainer = document.getElementById('goalsCardsContainer');
+        const loadingMessage = document.getElementById('loadingMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const addGoalBtn = document.getElementById('addGoalBtn');
+        const backButton = document.getElementById('backButton');
+
+        // --- Utility Functions ---
+
+        /**
+         * Displays a message in a designated area.
+         * @param {HTMLElement} element - The HTML element to display the message in.
+         * @param {string} message - The message text.
+         * @param {boolean} isError - True if it's an error message.
+         * @param {boolean} isWarning - True if it's a warning message.
+         */
+        function displayStatusMessage(element, message, isError = false, isWarning = false) {
+            element.textContent = message;
+            element.classList.remove('hidden', 'error-message', 'warning-message');
+            element.classList.add('message-box');
+
+            if (isError) {
+                element.classList.add('error-message');
+            } else if (isWarning) {
+                element.classList.add('warning-message');
+            } else {
+                // Default blue styling
+            }
+        }
+
+        /**
+         * Hides a status message element.
+         * @param {HTMLElement} element - The HTML element to hide.
+         */
+        function hideStatusMessage(element) {
+            element.classList.add('hidden');
+        }
+
+        /**
+         * Formats a date string for display.
+         * @param {string} dateString - The date string to format.
+         * @returns {string} Formatted date.
+         */
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        }
+
+        // --- Goal Card Rendering ---
+
+        /**
+         * Creates an HTML card element for a single goal.
+         * @param {Object} goal - The goal object.
+         * @returns {HTMLElement} The created goal card element.
+         */
+        function createGoalCard(goal) {
+            const card = document.createElement('div');
+            card.className = 'goal-card';
+
+            const title = document.createElement('h3');
+            title.textContent = goal.title;
+            card.appendChild(title);
+
+            const description = document.createElement('p');
+            description.textContent = goal.description || 'No description provided.';
+            card.appendChild(description);
+
+            const status = document.createElement('span');
+            status.className = `status-badge status-${goal.status.toLowerCase().replace(/\s/g, '-')}`;
+            status.textContent = goal.status;
+            card.appendChild(status);
+
+            if (goal.assignedTo && goal.assignedTo.username) {
+                const assignedInfo = document.createElement('p');
+                assignedInfo.className = 'assigned-info';
+                assignedInfo.textContent = `Assigned To: ${goal.assignedTo.username}`;
+                card.appendChild(assignedInfo);
+            }
+
+            const dueDateInfo = document.createElement('p');
+            dueDateInfo.className = 'due-date-info';
+            dueDateInfo.textContent = `Due Date: ${formatDate(goal.dueDate)}`;
+            card.appendChild(dueDateInfo);
+
+            const updateButton = document.createElement('button');
+            updateButton.className = 'update-status-button';
+            updateButton.textContent = goal.status === 'Completed' ? 'Goal Completed' : 'Mark as Completed';
+            updateButton.disabled = goal.status === 'Completed';
+            if (goal.status === 'Completed') {
+                updateButton.classList.add('completed');
+            }
+            updateButton.onclick = () => updateGoalStatus(goal._id, 'Completed');
+            card.appendChild(updateButton);
+
+            return card;
+        }
+
+        /**
+         * Renders goals into the goals list container.
+         * @param {Array<Object>} goals - Array of goal objects.
+         */
+        function renderGoals(goals) {
+            goalsCardsContainer.innerHTML = '';
+            if (goals.length === 0) {
+                goalsCardsContainer.innerHTML = '<p class="message-box warning-message">No goals found.</p>';
+            } else {
+                goals.forEach(goal => {
+                    const goalCard = createGoalCard(goal);
+                    goalsCardsContainer.appendChild(goalCard);
+                });
+            }
+        }
+
+        // --- Data Fetching (Mock) ---
+
+        /**
+         * Simulates fetching all goals.
+         * @returns {Promise<Array<Object>>} Array of goal objects.
+         */
+        async function fetchAndDisplayGoals() {
+            hideStatusMessage(errorMessage);
+            displayStatusMessage(loadingMessage, 'Loading goals...');
+            goalsCardsContainer.innerHTML = '';
+
+            try {
+                // Simulate API call for goals
+                // In a real app, this would be: const response = await fetch(`${API_BASE_URL}/allGoals`);
+                // const goals = await response.json();
+                const goals = MOCK_GOALS; // Using mock data directly
+
+                if (goals.length === 0) {
+                    displayStatusMessage(errorMessage, 'No goals found. Displaying mock data as example.', false, true);
+                }
+                renderGoals(goals);
+                hideStatusMessage(loadingMessage);
+
+            } catch (error) {
+                console.error('Network or unexpected error fetching goals:', error);
+                hideStatusMessage(loadingMessage);
+                displayStatusMessage(errorMessage, 'Failed to load goals. Displaying mock data.', true);
+                renderGoals(MOCK_GOALS); // Fallback to mock data on error
+            }
+        }
+
+        // --- Goal Status Update (Mock) ---
+        function updateGoalStatus(goalId, newStatus) {
+            const goalIndex = MOCK_GOALS.findIndex(goal => goal._id === goalId);
+            if (goalIndex !== -1) {
+                MOCK_GOALS[goalIndex].status = newStatus;
+                alert(`Goal "${MOCK_GOALS[goalIndex].title}" status updated to: ${newStatus} (mock data).`);
+                renderGoals(MOCK_GOALS); // Re-render to reflect changes
+            }
+        }
+
+        // --- Event Listeners ---
+        addGoalBtn.addEventListener('click', () => {
+            alert('Redirecting to goal creation form (not implemented in this example).');
+            // In a real app, you'd open a modal or redirect to a new page
+            // For example: window.location.href = '/goals/new';
+        });
+
+        backButton.addEventListener('click', () => {
+            // This button might go back to the project details if goals are filtered by project
+            // For now, it will go to the general projects page as per your navigation.
+            window.location.href = '/myProjects';
+        });
+
+        // Initialize on page load
+        window.onload = () => {
+            fetchAndDisplayGoals();
+            // Add active class to current sidebar link
+            const currentPath = window.location.pathname;
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            sidebarLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                }
+            });
+        };
+    </script>
+</body>
+</html>

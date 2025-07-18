@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global styles for consistency */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+            margin: 0;
+            padding: 0; /* Removed body padding, handled by main-content-wrapper */
+            display: flex; /* Use flexbox for body to arrange sidebar and content */
+            flex-direction: row; /* Sidebar and content side-by-side */
+            align-items: flex-start; /* Align items to the top */
+            min-height: 100vh;
+        }
+
+        /* Sidebar specific styles */
+        .sidebar {
+            width: 250px; /* Fixed width for the sidebar */
+            background-color: #2c3e50; /* Darker blue-gray, professional look */
+            color: white;
+            position: fixed; /* Keep sidebar fixed */
+            top: 0;
+            left: 0;
+            height: 100vh; /* Full viewport height */
+            padding: 1.5rem 1rem;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            z-index: 999; /* Ensure it stays on top */
+            overflow-y: auto; /* Enable scrolling if content overflows */
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ecf0f1; /* Light gray for title */
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1; /* Allows menu to take available space */
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 0.8rem 1rem;
+            border-radius: 0.5rem;
+            color: #ecf0f1; /* Light gray for links */
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .sidebar-link:hover {
+            background-color: #34495e; /* Slightly lighter on hover */
+            color: #ffffff;
+        }
+
+        .sidebar-link.active {
+            background-color: #3b82f6; /* Blue, matching button styles */
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Main content wrapper to accommodate the sidebar */
+        .main-content-wrapper {
+            margin-left: 250px; /* Space for the fixed sidebar */
+            flex-grow: 1; /* Allows content to take remaining space */
+            padding: 1rem; /* Padding around the main content */
+            box-sizing: border-box;
+            width: calc(100% - 250px); /* Ensure content wrapper takes remaining width */
+            display: flex; /* Make it a flex container */
+            flex-direction: column; /* Stack items vertically within the wrapper */
+            align-items: center; /* Center the container within the wrapper */
+            min-height: 100vh; /* Ensure wrapper takes full height */
+        }
+
+        /* Your existing .container styles, adapted */
+        .container {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            width: 100%; /* Fill the main-content-wrapper's width */
+            max-width: 72rem; /* Retain max-width for content inside the container */
+            box-sizing: border-box;
+        }
+
+        .main-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 2rem;
+        }
+        .message-box {
+            background-color: #e0f2fe;
+            border-left: 4px solid #2196f3;
+            color: #0d47a1;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            word-break: break-all;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .message-box.hidden { display: none; }
+        .error-message {
+            background-color: #ffebee;
+            border-left: 4px solid #ef5350;
+            color: #c62828;
+        }
+        .warning-message {
+            background-color: #fffbe0;
+            border-left: 4px solid #f57f17;
+            color: #8d6e00;
+        }
+        .project-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+            gap: 1.5rem;
+        }
+        .project-card {
+            background-color: #ffffff;
+            padding: 1.5rem;
+            margin: .8rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease-in-out;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        .project-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.75rem;
+        }
+        .project-card p {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+        .project-card .status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.75rem;
+            text-transform: uppercase;
+        }
+        .status-not-started { background-color: #e0e7ff; color: #4338ca; } /* Indigo-100, Indigo-800 */
+        .status-in-progress { background-color: #dbeafe; color: #1e40af; } /* Blue-100, Blue-800 */
+        .status-on-hold { background-color: #fffbe0; color: #a16207; } /* Yellow-100, Yellow-800 */
+        .status-completed { background-color: #dcfce7; color: #166534; } /* Green-100, Green-800 */
+        .status-cancelled { background-color: #fee2e2; color: #991b1b; } /* Red-100, Red-800 */
+        .project-card .priority {
+            display: inline-block;
+            padding: 0.125rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+            text-transform: uppercase;
+        }
+        .priority-low { background-color: #e0f2fe; color: #0d47a1; }
+        .priority-medium { background-color: #fffbe0; color: #a16207; }
+        .priority-high { background-color: #fee2e2; color: #991b1b; }
+        .priority-critical { background-color: #fecaca; color: #b91c1c; }
+
+        .project-card .manager-info {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+        .project-card .date-info {
+            font-size: 0.8rem;
+            color: #9ca3af;
+            margin-top: 0.5rem;
+        }
+        .view-details-button {
+            display: block;
+            width: 60%;
+            padding: 0.75rem 1rem;
+            margin-top: 1rem;
+            background-color: #3b82f6;
+            color: white;
+            text-align: center;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        .view-details-button:hover {
+            background-color: #2563eb;
+        }
+        .create-project-button {
+            display: block;
+            width: fit-content;
+            padding: 0.75rem 1.5rem;
+            margin: 1.5rem auto 0;
+            background-color: #10b981; /* Green */
+            color: white;
+            text-align: center;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .create-project-button:hover {
+            background-color: #059669;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 700px; /* Wider for more form fields */
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            position: relative;
+            max-height: 90vh; /* Limit height */
+            overflow-y: auto; /* Enable scrolling */
+        }
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        .modal-close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.25rem;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group textarea,
+        .form-group select {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            color: #374151;
+            box-sizing: border-box;
+        }
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+        .form-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        .form-buttons button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border: none;
+        }
+        .form-buttons .submit-button {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .form-buttons .submit-button:hover {
+            background-color: #2563eb;
+        }
+        .form-buttons .cancel-button {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+        .form-buttons .cancel-button:hover {
+            background-color: #d1d5db;
+        }
+        .form-section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative; /* Make it flow with content on small screens */
+                padding: 1rem;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                flex-direction: row; /* Stack items horizontally */
+                justify-content: space-around; /* Distribute links evenly */
+                flex-wrap: wrap; /* Allow links to wrap */
+            }
+            .sidebar-header {
+                display: none; /* Hide title on small screens to save space */
+            }
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+            .sidebar-menu li {
+                margin: 0.25rem;
+            }
+            .sidebar-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.85rem;
+            }
+            .main-content-wrapper {
+                margin-left: 0; /* No margin needed if sidebar is not fixed */
+                width: 100%; /* Full width on small screens */
+                padding-top: 0; /* Adjust if sidebar is at top */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation HTML -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">Trackify</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/myProjects" class="sidebar-link">Projects</a></li>
+            <li><a href="/users" class="sidebar-link">Team Members</a></li>
+            <li><a href="/myGoals" class="sidebar-link">Goals</a></li>
+            <li><a href="/myTasks" class="sidebar-link">Tasks</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-content-wrapper">
+        <div class="container">
+            <h1 class="main-heading">Project Dashboard</h1>
+
+            <button id="createProjectBtn" class="create-project-button">
+                Create New Project
+            </button>
+
+            <div id="loadingMessage" class="message-box">
+                Loading projects...
+            </div>
+            <div id="errorMessage" class="message-box error-message hidden">
+                Failed to load projects. Please try again.
+            </div>
+
+            <div id="projectCardsContainer" class="project-cards-container">
+                <!-- Project cards will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Project Modal -->
+    <div id="addProjectModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-button" id="closeAddProjectModal">&times;</button>
+            <h2 class="modal-title">Create New Project</h2>
+            <form id="addProjectForm">
+                <div class="form-group">
+                    <label for="projectName">Project Name</label>
+                    <input type="text" id="projectName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="projectDescription">Description</label>
+                    <textarea id="projectDescription" name="description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="projectBudget">Budget</label>
+                    <input type="number" id="projectBudget" name="budget" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="projectStartDate">Start Date</label>
+                    <input type="date" id="projectStartDate" name="startDate">
+                </div>
+                <div class="form-group">
+                    <label for="projectEndDate">End Date</label>
+                    <input type="date" id="projectEndDate" name="endDate">
+                </div>
+                <div class="form-group">
+                    <label for="projectStatus">Status</label>
+                    <select id="projectStatus" name="status" required>
+                        <option value="Not Started">Not Started</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="On Hold">On Hold</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="projectPriority">Priority</label>
+                    <select id="projectPriority" name="priority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+
+                <h3 class="form-section-title">Team & Associations</h3>
+                <div class="form-group">
+                    <label for="projectManager">Project Manager</label>
+                    <select id="projectManager" name="managerId">
+                        <option value="">Select Manager</option>
+                        <!-- Users will be populated here -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="projectTeamMembers">Team Members (Ctrl/Cmd + Click to select multiple)</label>
+                    <select id="projectTeamMembers" name="teamMemberIds" multiple size="5">
+                        <!-- Users will be populated here -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="projectGoals">Existing Goals (Ctrl/Cmd + Click to select multiple)</label>
+                    <select id="projectGoals" name="goalIds" multiple size="3">
+                        <!-- Goals will be populated here -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="projectTasks">Existing Tasks (Ctrl/Cmd + Click to select multiple)</label>
+                    <select id="projectTasks" name="taskIds" multiple size="3">
+                        <!-- Tasks will be populated here -->
+                    </select>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" class="cancel-button" id="cancelAddProjectModal">Cancel</button>
+                    <button type="submit" class="submit-button">Create Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3000'; // Your Node.js server URL
+
+        const projectCardsContainer = document.getElementById('projectCardsContainer');
+        const loadingMessage = document.getElementById('loadingMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const createProjectBtn = document.getElementById('createProjectBtn');
+
+        // Add Project Modal Elements
+        const addProjectModal = document.getElementById('addProjectModal');
+        const closeAddProjectModalBtn = document.getElementById('closeAddProjectModal');
+        const cancelAddProjectModalBtn = document.getElementById('cancelAddProjectModal');
+        const addProjectForm = document.getElementById('addProjectForm');
+        const projectManagerSelect = document.getElementById('projectManager');
+        const projectTeamMembersSelect = document.getElementById('projectTeamMembers');
+        const projectGoalsSelect = document.getElementById('projectGoals');
+        const projectTasksSelect = document.getElementById('projectTasks');
+
+
+        // Mock project data for demonstration
+        let MOCK_PROJECTS = [
+            {
+                _id: 'mockproj1',
+                name: 'Website Redesign',
+                description: 'Complete overhaul of the company website for better UX.',
+                budget: 15000,
+                startDate: '2024-06-01T00:00:00.000Z',
+                endDate: '2024-09-30T00:00:00.000Z',
+                status: 'In Progress',
+                priority: 'High',
+                manager: { _id: 'user1', username: 'Alice Smith' },
+                teamMembers: [{ _id: 'user2', username: 'Bob Johnson' }, { _id: 'user4', username: 'Diana Prince' }],
+                createdAt: '2024-05-20T00:00:00.000Z'
+            },
+            {
+                _id: 'mockproj2',
+                name: 'Mobile App Development',
+                description: 'Develop a native mobile application for iOS and Android.',
+                budget: 25000,
+                startDate: '2024-07-01T00:00:00.000Z',
+                endDate: '2025-01-31T00:00:00.000Z',
+                status: 'Not Started',
+                priority: 'Critical',
+                manager: { _id: 'user3', username: 'Charlie Brown' },
+                teamMembers: [],
+                createdAt: '2024-06-15T00:00:00.000Z'
+            },
+            {
+                _id: 'mockproj3',
+                name: 'Internal Tool Automation',
+                description: 'Automate manual data entry processes using scripting.',
+                budget: 5000,
+                startDate: '2024-04-01T00:00:00.000Z',
+                endDate: '2024-05-15T00:00:00.000Z',
+                status: 'Completed',
+                priority: 'Low',
+                manager: { _id: 'user1', username: 'Alice Smith' },
+                teamMembers: [{ _id: 'user2', username: 'Bob Johnson' }],
+                createdAt: '2024-03-25T00:00:00.000Z'
+            }
+        ];
+
+        // Mock data for populating dropdowns
+        const MOCK_USERS = [
+            { _id: 'user1', username: 'Alice Smith', email: 'alice.s@example.com', role: 'manager' },
+            { _id: 'user2', username: 'Bob Johnson', email: 'bob.j@example.com', role: 'member' },
+            { _id: 'user3', username: 'Charlie Brown', email: 'charlie.b@example.com', role: 'admin' },
+            { _id: 'user4', username: 'Diana Prince', email: 'diana.p@example.com', role: 'member' }
+        ];
+
+        const MOCK_GOALS = [
+            { _id: 'goal1', title: 'Complete UI/UX Design', projectId: 'mockproj1' },
+            { _id: 'goal2', title: 'Develop Frontend Core', projectId: 'mockproj1' },
+            { _id: 'goal3', title: 'Set up Backend', projectId: 'mockproj1' },
+            { _id: 'goal4', title: 'Integrate Payments', projectId: 'mockproj2' }
+        ];
+
+        const MOCK_TASKS = [
+            { _id: 'task1', title: 'Wireframe Homepage', projectId: 'mockproj1', goalId: { _id: 'goal1', title: 'Complete UI/UX Design' }, assignedTo: { _id: 'user4', username: 'Diana Prince' }, status: 'Done' },
+            { _id: 'task2', title: 'Design Color Palette', projectId: 'mockproj1', goalId: { _id: 'goal1', title: 'Complete UI/UX Design' }, assignedTo: { _id: 'user1', username: 'Alice Smith' }, status: 'In Progress' },
+            { _id: 'task3', title: 'Implement User Reg Form', projectId: 'mockproj1', goalId: { _id: 'goal2', title: 'Develop Frontend Core' }, assignedTo: { _id: 'user2', username: 'Bob Johnson' }, status: 'To Do' },
+            { _id: 'task4', title: 'Database Schema', projectId: 'mockproj1', goalId: { _id: 'goal3', title: 'Set up Backend' }, assignedTo: { _id: 'user3', username: 'Charlie Brown' }, status: 'Done' },
+            { _id: 'task5', title: 'Research Payment APIs', projectId: 'mockproj2', goalId: { _id: 'goal4', title: 'Integrate Payments' }, assignedTo: { _id: 'user4', username: 'Diana Prince' }, status: 'To Do' }
+        ];
+
+
+        /**
+         * Displays a message in a designated area.
+         * @param {HTMLElement} element - The HTML element to display the message in.
+         * @param {string} message - The message text.
+         * @param {boolean} isError - True if it's an error message.
+         * @param {boolean} isWarning - True if it's a warning message.
+         */
+        function displayStatusMessage(element, message, isError = false, isWarning = false) {
+            element.textContent = message;
+            element.classList.remove('hidden', 'error-message', 'warning-message');
+            element.classList.add('message-box');
+
+            if (isError) {
+                element.classList.add('error-message');
+            } else if (isWarning) {
+                element.classList.add('warning-message');
+            } else {
+                element.classList.add('bg-blue-100', 'border-blue-500', 'text-blue-900');
+            }
+        }
+
+        /**
+         * Hides a status message element.
+         * @param {HTMLElement} element - The HTML element to hide.
+         */
+        function hideStatusMessage(element) {
+            element.classList.add('hidden');
+        }
+
+        /**
+         * Formats a date string for display.
+         * @param {string} dateString - The date string to format.
+         * @returns {string} Formatted date.
+         */
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        }
+
+        /**
+         * Populates a select element with options from an array of objects.
+         * @param {HTMLSelectElement} selectElement - The select element to populate.
+         * @param {Array<Object>} items - Array of objects to use as options.
+         * @param {string} valueKey - The key for the option's value (e.g., '_id').
+         * @param {string} textKey - The key for the option's display text (e.g., 'username').
+         * @param {string} [defaultValue=''] - The value of the option to pre-select.
+         * @param {boolean} [includeNoneOption=false] - Whether to include a "None" option.
+         */
+        function populateSelect(selectElement, items, valueKey, textKey, defaultValue = '', includeNoneOption = false) {
+            selectElement.innerHTML = '';
+            if (includeNoneOption) {
+                const noneOption = document.createElement('option');
+                noneOption.value = '';
+                noneOption.textContent = '-- Select --';
+                selectElement.appendChild(noneOption);
+            }
+            items.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item[valueKey];
+                option.textContent = item[textKey];
+                if (item[valueKey] === defaultValue) {
+                    option.selected = true;
+                }
+                selectElement.appendChild(option);
+            });
+        }
+
+
+        /**
+         * Creates an HTML card element for a single project.
+         * @param {Object} project - The project object from the API response.
+         * @returns {HTMLElement} The created project card element.
+         */
+        function createProjectCard(project) {
+            const card = document.createElement('div');
+            card.className = 'project-card';
+
+            const name = document.createElement('h3');
+            name.textContent = project.name;
+            card.appendChild(name);
+
+            const description = document.createElement('p');
+            description.textContent = project.description.length > 100 ? project.description.substring(0, 97) + '...' : project.description;
+            card.appendChild(description);
+
+            const status = document.createElement('span');
+            status.className = `status status-${project.status.toLowerCase().replace(/\s/g, '-')}`;
+            status.textContent = project.status;
+            card.appendChild(status);
+
+            const priority = document.createElement('span');
+            priority.className = `priority priority-${project.priority.toLowerCase()}`;
+            priority.textContent = project.priority;
+            card.appendChild(priority);
+
+            if (project.manager && project.manager.username) {
+                const managerInfo = document.createElement('p');
+                managerInfo.className = 'manager-info';
+                managerInfo.textContent = `Manager: ${project.manager.username}`;
+                card.appendChild(managerInfo);
+            }
+
+            const dateInfo = document.createElement('p');
+            dateInfo.className = 'date-info';
+            dateInfo.textContent = `Dates: ${formatDate(project.startDate)} - ${formatDate(project.endDate)}`;
+            card.appendChild(dateInfo);
+
+            const detailsButton = document.createElement('a');
+            detailsButton.href = `/projectDetails?id=${project._id}`;
+            detailsButton.className = 'view-details-button';
+            detailsButton.textContent = 'Edit Project Details';
+            card.appendChild(detailsButton);
+
+            return card;
+        }
+
+        /**
+         * Displays mock project data.
+         */
+        function displayMockProjects() {
+            hideStatusMessage(loadingMessage);
+            displayStatusMessage(errorMessage, 'Could not connect to backend. Displaying mock data.', false, true);
+            projectCardsContainer.innerHTML = '';
+
+            MOCK_PROJECTS.forEach(project => {
+                const projectCard = createProjectCard(project);
+                projectCardsContainer.appendChild(projectCard);
+            });
+        }
+
+        /**
+         * Fetches all projects from the backend API and displays them,
+         * falling back to mock data if the fetch fails.
+         */
+        async function fetchAndDisplayProjects() {
+            hideStatusMessage(errorMessage);
+            displayStatusMessage(loadingMessage, 'Loading projects...');
+            projectCardsContainer.innerHTML = '';
+
+            try {
+                // In a real app, this would be: const response = await fetch(`${API_BASE_URL}/allProjects`);
+                // const projects = await response.json();
+                const projects = MOCK_PROJECTS; // Using mock data directly
+
+                if (projects.length === 0) {
+                    displayStatusMessage(errorMessage, 'No projects found from backend. Displaying mock data as example.', false, true);
+                    // No return here, so it proceeds to display mock data if backend is empty
+                }
+
+                projects.forEach(project => {
+                    const projectCard = createProjectCard(project);
+                    projectCardsContainer.appendChild(projectCard);
+                });
+
+                hideStatusMessage(loadingMessage);
+
+            } catch (error) {
+                console.error('Network or unexpected error fetching projects:', error);
+                hideStatusMessage(loadingMessage);
+                displayStatusMessage(errorMessage, 'Failed to load projects. Displaying mock data.', true);
+                // Fallback to mock data on error
+                MOCK_PROJECTS.forEach(project => {
+                    const projectCard = createProjectCard(project);
+                    projectCardsContainer.appendChild(projectCard);
+                });
+            }
+        }
+
+        // --- Modal Control Functions ---
+        function openModal(modalElement) {
+            modalElement.classList.add('active');
+        }
+
+        function closeModal(modalElement) {
+            modalElement.classList.remove('active');
+        }
+
+        // --- Add Project Modal Functions ---
+        function openAddProjectModal() {
+            addProjectForm.reset(); // Clear form fields
+            // Populate dropdowns
+            populateSelect(projectManagerSelect, MOCK_USERS, '_id', 'username', '', true);
+            populateSelect(projectTeamMembersSelect, MOCK_USERS, '_id', 'username'); // No default selected, allow multiple
+            populateSelect(projectGoalsSelect, MOCK_GOALS, '_id', 'title'); // No default selected, allow multiple
+            populateSelect(projectTasksSelect, MOCK_TASKS, '_id', 'title'); // No default selected, allow multiple
+
+            openModal(addProjectModal);
+        }
+
+        // --- Event Listeners ---
+        createProjectBtn.addEventListener('click', openAddProjectModal);
+        closeAddProjectModalBtn.addEventListener('click', () => closeModal(addProjectModal));
+        cancelAddProjectModalBtn.addEventListener('click', () => closeModal(addProjectModal));
+        addProjectModal.addEventListener('click', (e) => {
+            if (e.target === addProjectModal) closeModal(addProjectModal);
+        });
+
+        addProjectForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const formData = new FormData(addProjectForm);
+            const newProject = Object.fromEntries(formData.entries());
+
+            // Handle multi-selects (team members, goals, tasks)
+            newProject.teamMemberIds = Array.from(projectTeamMembersSelect.selectedOptions).map(option => option.value);
+            newProject.goalIds = Array.from(projectGoalsSelect.selectedOptions).map(option => option.value);
+            newProject.taskIds = Array.from(projectTasksSelect.selectedOptions).map(option => option.value);
+
+            // Mock data processing for display
+            newProject._id = 'mockproj' + (MOCK_PROJECTS.length + 1); // Simple mock ID
+            newProject.createdAt = new Date().toISOString();
+
+            // Resolve manager, team members, goals, and tasks to objects for display
+            newProject.manager = MOCK_USERS.find(user => user._id === newProject.managerId);
+            newProject.teamMembers = MOCK_USERS.filter(user => newProject.teamMemberIds.includes(user._id));
+            newProject.goals = MOCK_GOALS.filter(goal => newProject.goalIds.includes(goal._id));
+            newProject.tasks = MOCK_TASKS.filter(task => newProject.taskIds.includes(task._id));
+
+            MOCK_PROJECTS.push(newProject); // Add to mock data
+            alert('New Project Created (mock data): ' + newProject.name);
+            closeModal(addProjectModal);
+            fetchAndDisplayProjects(); // Re-render projects to show the new one
+        });
+
+
+        // Fetch projects when the page loads
+        window.onload = () => {
+            fetchAndDisplayProjects();
+            // Add active class to current sidebar link
+            const currentPath = window.location.pathname;
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            sidebarLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                }
+            });
+        };
+    </script>
+</body>
+</html>

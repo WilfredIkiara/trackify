@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 72rem;
+            box-sizing: border-box;
+        }
+        .main-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 2rem;
+        }
+        .message-box {
+            background-color: #e0f2fe;
+            border-left: 4px solid #2196f3;
+            color: #0d47a1;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            word-break: break-all;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .message-box.hidden { display: none; }
+        .error-message {
+            background-color: #ffebee;
+            border-left: 4px solid #ef5350;
+            color: #c62828;
+        }
+        .warning-message {
+            background-color: #fffbe0;
+            border-left: 4px solid #f57f17;
+            color: #8d6e00;
+        }
+
+        .project-overview {
+            background-color: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 2rem;
+        }
+        .project-overview h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.75rem;
+        }
+        .project-overview p {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+        .project-overview .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            text-transform: uppercase;
+        }
+        .status-not-started { background-color: #e0e7ff; color: #4338ca; }
+        .status-in-progress { background-color: #dbeafe; color: #1e40af; }
+        .status-on-hold { background-color: #fffbe0; color: #a16207; }
+        .status-completed { background-color: #dcfce7; color: #166534; }
+        .status-cancelled { background-color: #fee2e2; color: #991b1b; }
+        .priority-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        .priority-low { background-color: #e0f2fe; color: #0d47a1; }
+        .priority-medium { background-color: #fffbe0; color: #a16207; }
+        .priority-high { background-color: #fee2e2; color: #991b1b; }
+        .priority-critical { background-color: #fecaca; color: #b91c1c; }
+
+        .tabs-container {
+            display: flex;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+        }
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border: none;
+            background-color: transparent;
+            font-weight: 600;
+            color: #6b7280;
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-button.active {
+            color: #3b82f6;
+            border-bottom: 2px solid #3b82f6;
+        }
+        .tab-content {
+            padding-top: 1rem;
+        }
+
+        /* Common card styles for Goals, Tasks, Progress Updates */
+        .item-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .item-card {
+            background-color: #ffffff;
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            border: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+        }
+        .item-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        .item-card p {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 0.25rem;
+        }
+        .item-card .status-small {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+        }
+        /* Status colors for small badges - reuse from project card */
+        .status-small.status-not-started { background-color: #e0e7ff; color: #4338ca; }
+        .status-small.status-in-progress { background-color: #dbeafe; color: #1e40af; }
+        .status-small.status-on-hold { background-color: #fffbe0; color: #a16207; }
+        .status-small.status-completed { background-color: #dcfce7; color: #166534; }
+        .status-small.status-cancelled { background-color: #fee2e2; color: #991b1b; }
+        .status-small.status-to-do { background-color: #e0e7ff; color: #4338ca; } /* New for tasks */
+        .status-small.status-blocked { background-color: #fecaca; color: #b91c1c; } /* New for tasks */
+        .status-small.status-done { background-color: #dcfce7; color: #166534; } /* New for tasks */
+
+
+        .add-item-button {
+            display: block;
+            width: fit-content;
+            padding: 0.6rem 1.2rem;
+            margin: 1rem 0 1.5rem auto; /* Align right */
+            background-color: #10b981;
+            color: white;
+            text-align: center;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .add-item-button:hover {
+            background-color: #059669;
+        }
+
+        /* Form Styling (for Add Goal/Task/Progress Update) */
+        .form-section {
+            background-color: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+            margin-top: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .form-section h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.25rem;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group textarea,
+        .form-group select {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            color: #374151;
+            box-sizing: border-box;
+        }
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .form-group select {
+            appearance: none; /* Remove default arrow */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+        .form-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        .form-buttons button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border: none;
+        }
+        .form-buttons .submit-button {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .form-buttons .submit-button:hover {
+            background-color: #2563eb;
+        }
+        .form-buttons .cancel-button {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+        .form-buttons .cancel-button:hover {
+            background-color: #d1d5db;
+        }
+        .back-to-projects-button {
+            display: block;
+            width: fit-content;
+            padding: 0.75rem 1.5rem;
+            margin: 2rem auto 0;
+            background-color: #6b7280; /* Gray */
+            color: white;
+            text-align: center;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .back-to-projects-button:hover {
+            background-color: #4b5563;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-heading">Project Details</h1>
+
+        <div id="loadingMessage" class="message-box">
+            Loading project details...
+        </div>
+        <div id="errorMessage" class="message-box error-message hidden">
+            Failed to load project details.
+        </div>
+
+        <div id="projectDetailsContent" class="hidden">
+            <div class="project-overview">
+                <h2 id="projectName"></h2>
+                <p id="projectDescription"></p>
+                <p>Budget: $<span id="projectBudget"></span></p>
+                <p>Dates: <span id="projectDates"></span></p>
+                <p>Status: <span id="projectStatus" class="status-badge"></span></p>
+                <p>Priority: <span id="projectPriority" class="priority-badge"></span></p>
+                <p>Manager: <span id="projectManager"></span></p>
+                <p>Team Members: <span id="projectTeamMembers"></span></p>
+            </div>
+
+            <div class="tabs-container">
+                <button class="tab-button active" data-tab="goals">Goals</button>
+                <button class="tab-button" data-tab="tasks">Tasks</button>
+                <button class="tab-button" data-tab="progress-updates">Progress Updates</button>
+            </div>
+
+            <div id="goalsTabContent" class="tab-content">
+                <h3>Goals</h3>
+                <button id="addGoalBtn" class="add-item-button">Add New Goal</button>
+                <div id="goalsList" class="item-card-grid">
+                    <!-- Goals will be dynamically inserted here -->
+                </div>
+                <!-- Goal Add/Edit Form -->
+                <div id="goalFormSection" class="form-section hidden">
+                    <h3>Add New Goal</h3>
+                    <form id="goalForm">
+                        <div class="form-group">
+                            <label for="goalTitle">Title</label>
+                            <input type="text" id="goalTitle" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="goalDescription">Description</label>
+                            <textarea id="goalDescription" name="description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="goalDueDate">Due Date</label>
+                            <input type="date" id="goalDueDate" name="dueDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="goalAssignedTo">Assigned To</label>
+                            <select id="goalAssignedTo" name="assignedTo">
+                                <!-- Users will be populated here -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="goalStatus">Status</label>
+                            <select id="goalStatus" name="status">
+                                <option value="Not Started">Not Started</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" class="submit-button">Save Goal</button>
+                            <button type="button" class="cancel-button" id="cancelGoalFormBtn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="tasksTabContent" class="tab-content hidden">
+                <h3>Tasks</h3>
+                <button id="addTaskBtn" class="add-item-button">Add New Task</button>
+                <div id="tasksList" class="item-card-grid">
+                    <!-- Tasks will be dynamically inserted here -->
+                </div>
+                <!-- Task Add/Edit Form -->
+                <div id="taskFormSection" class="form-section hidden">
+                    <h3>Add New Task</h3>
+                    <form id="taskForm">
+                        <div class="form-group">
+                            <label for="taskTitle">Title</label>
+                            <input type="text" id="taskTitle" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskDescription">Description</label>
+                            <textarea id="taskDescription" name="description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskDueDate">Due Date</label>
+                            <input type="date" id="taskDueDate" name="dueDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="taskAssignedTo">Assigned To</label>
+                            <select id="taskAssignedTo" name="assignedTo">
+                                <!-- Users will be populated here -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskGoal">Related Goal (Optional)</label>
+                            <select id="taskGoal" name="goalId">
+                                <option value="">None</option>
+                                <!-- Goals for this project will be populated here -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskStatus">Status</label>
+                            <select id="taskStatus" name="status">
+                                <option value="To Do">To Do</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Blocked">Blocked</option>
+                                <option value="Done">Done</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority" name="priority">
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" class="submit-button">Save Task</button>
+                            <button type="button" class="cancel-button" id="cancelTaskFormBtn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="progress-updatesTabContent" class="tab-content hidden">
+                <h3>Progress Updates</h3>
+                <button id="addProgressUpdateBtn" class="add-item-button">Add New Update</button>
+                <div id="progressUpdatesList" class="item-card-grid">
+                    <!-- Progress updates will be dynamically inserted here -->
+                </div>
+                <!-- Progress Update Add/Edit Form -->
+                <div id="progressUpdateFormSection" class="form-section hidden">
+                    <h3>Add New Progress Update</h3>
+                    <form id="progressUpdateForm">
+                        <div class="form-group">
+                            <label for="updateDescription">Description</label>
+                            <textarea id="updateDescription" name="description" required></textarea>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" class="submit-button">Save Update</button>
+                            <button type="button" class="cancel-button" id="cancelProgressUpdateFormBtn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <button id="backToProjectsBtn" class="back-to-projects-button">Back to All Projects</button>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3000'; // Your Node.js server URL
+        let currentProjectId = null;
+        let allUsers = []; // To store users for dropdowns
+        let projectGoals = []; // To store goals for task dropdown
+
+        // Mock data for demonstration purposes
+        const MOCK_PROJECT_DETAILS = {
+            _id: 'mockproj1',
+            name: 'Website Redesign',
+            description: 'Complete overhaul of the company website for better user experience and modern aesthetics. Focus on mobile responsiveness and improved conversion rates.',
+            budget: 15000,
+            startDate: '2024-06-01T00:00:00.000Z',
+            endDate: '2024-09-30T00:00:00.000Z',
+            status: 'In Progress',
+            priority: 'High',
+            manager: { _id: 'mockuser1', username: 'Alice Smith', email: 'alice.s@example.com' },
+            teamMembers: [
+                { _id: 'mockuser2', username: 'Bob Johnson', email: 'bob.j@example.com' },
+                { _id: 'mockuser4', username: 'Diana Prince', email: 'diana.p@example.com' }
+            ]
+        };
+
+        const MOCK_USERS = [
+            { _id: 'mockuser1', username: 'Alice Smith', email: 'alice.s@example.com', role: 'manager' },
+            { _id: 'mockuser2', username: 'Bob Johnson', email: 'bob.j@example.com', role: 'member' },
+            { _id: 'mockuser3', username: 'Charlie Brown', email: 'charlie.b@example.com', role: 'admin' },
+            { _id: 'mockuser4', username: 'Diana Prince', email: 'diana.p@example.com', role: 'member' }
+        ];
+
+        const MOCK_GOALS = [
+            {
+                _id: 'mockgoal1',
+                title: 'Complete UI/UX Design',
+                description: 'Finalize all user interface and user experience designs for the new website.',
+                projectId: 'mockproj1',
+                status: 'In Progress',
+                dueDate: '2024-07-30T00:00:00.000Z',
+                assignedTo: { _id: 'mockuser1', username: 'Alice Smith' }
+            },
+            {
+                _id: 'mockgoal2',
+                title: 'Develop Frontend Core',
+                description: 'Build the foundational frontend components and integrate with mock APIs.',
+                projectId: 'mockproj1',
+                status: 'Not Started',
+                dueDate: '2024-08-31T00:00:00.000Z',
+                assignedTo: { _id: 'mockuser2', username: 'Bob Johnson' }
+            },
+            {
+                _id: 'mockgoal3',
+                title: 'Set up Backend Infrastructure',
+                description: 'Configure database, API server, and authentication services.',
+                projectId: 'mockproj1',
+                status: 'Completed',
+                dueDate: '2024-06-25T00:00:00.000Z',
+                assignedTo: { _id: 'mockuser3', username: 'Charlie Brown' }
+            }
+        ];
+
+        const MOCK_TASKS = [
+            {
+                _id: 'mocktask1',
+                title: 'Wireframe Homepage',
+                description: 'Create initial wireframes for the website homepage layout.',
+                projectId: 'mockproj1',
+                goalId: { _id: 'mockgoal1', title: 'Complete UI/UX Design' },
+                status: 'Done',
+                priority: 'High',
+                dueDate: '2024-06-10T00:00:00.000Z',
+                assignedTo: { _id: 'mockuser4', username: 'Diana Prince' }
+            },
+            {
+                _id: 'mocktask2',
+                title: 'Design Color Palette',
+                description: 'Select and finalize the primary and secondary color palettes.',
+                projectId: 'mockproj1',
+                goalId: { _id: 'mockgoal1', title: 'Complete UI/UX Design' },
+                status: 'In Progress',
+                priority: 'Medium',
+                dueDate: '2024-07-20T00:00:00.000Z',
+                assignedTo: { _id: 'mockuser1', username: 'Alice Smith' }
+            },
+            {
+                _id: 'mocktask3',
+                title: 'Implement User Registration Form',
+                description: 'Develop the frontend HTML/CSS/JS for user registration.',
+                projectId: 'mockproj1',
+                goalId: { _id: 'mockgoal2', title: 'Develop Frontend Core' },
+                status: 'To Do',
+                priority: 'High',
+                dueDate: '2024-08-05T00:00:00.000Z',
+                assignedTo: { _id: 'mockuser2', username: 'Bob Johnson' }
+            }
+        ];
+
+        const MOCK_PROGRESS_UPDATES = [
+            {
+                _id: 'mockupdate1',
+                projectId: 'mockproj1',
+                date: '2024-07-01T10:00:00.000Z',
+                description: 'Completed initial wireframes and received positive feedback from stakeholders. Starting on high-fidelity mockups next week.',
+                updatedBy: { _id: 'mockuser1', username: 'Alice Smith' }
+            },
+            {
+                _id: 'mockupdate2',
+                projectId: 'mockproj1',
+                date: '2024-07-08T14:30:00.000Z',
+                description: 'Backend database schema finalized and initial API routes for user management are up. Blocked on frontend integration for user authentication.',
+                updatedBy: { _id: 'mockuser3', username: 'Charlie Brown' }
+            }
+        ];
+
+
+        // DOM Elements
+        const loadingMessage = document.getElementById('loadingMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const projectDetailsContent = document.getElementById('projectDetailsContent');
+
+        const projectNameElem = document.getElementById('projectName');
+        const projectDescriptionElem = document.getElementById('projectDescription');
+        const projectBudgetElem = document.getElementById('projectBudget');
+        const projectDatesElem = document.getElementById('projectDates');
+        const projectStatusElem = document.getElementById('projectStatus');
+        const projectPriorityElem = document.getElementById('projectPriority');
+        const projectManagerElem = document.getElementById('projectManager');
+        const projectTeamMembersElem = document.getElementById('projectTeamMembers');
+
+        const tabButtons = document.querySelectorAll('.tabs-container .tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        // Goal elements
+        const goalsList = document.getElementById('goalsList');
+        const addGoalBtn = document.getElementById('addGoalBtn');
+        const goalFormSection = document.getElementById('goalFormSection');
+        const goalForm = document.getElementById('goalForm');
+        const cancelGoalFormBtn = document.getElementById('cancelGoalFormBtn');
+        const goalAssignedToSelect = document.getElementById('goalAssignedTo');
+
+        // Task elements
+        const tasksList = document.getElementById('tasksList');
+        const addTaskBtn = document.getElementById('addTaskBtn');
+        const taskFormSection = document.getElementById('taskFormSection');
+        const taskForm = document.getElementById('taskForm');
+        const cancelTaskFormBtn = document.getElementById('cancelTaskFormBtn');
+        const taskAssignedToSelect = document.getElementById('taskAssignedTo');
+        const taskGoalSelect = document.getElementById('taskGoal');
+
+        // Progress Update elements
+        const progressUpdatesList = document.getElementById('progressUpdatesList');
+        const addProgressUpdateBtn = document.getElementById('addProgressUpdateBtn');
+        const progressUpdateFormSection = document.getElementById('progressUpdateFormSection');
+        const progressUpdateForm = document.getElementById('progressUpdateForm');
+        const cancelProgressUpdateFormBtn = document.getElementById('cancelProgressUpdateFormBtn');
+
+        const backToProjectsBtn = document.getElementById('backToProjectsBtn');
+
+
+        // --- Utility Functions ---
+
+        /**
+         * Displays a message in a designated area.
+         * @param {HTMLElement} element - The HTML element to display the message in.
+         * @param {string} message - The message text.
+         * @param {boolean} isError - True if it's an error message.
+         * @param {boolean} isWarning - True if it's a warning message.
+         */
+        function displayStatusMessage(element, message, isError = false, isWarning = false) {
+            element.textContent = message;
+            element.classList.remove('hidden', 'error-message', 'warning-message');
+            element.classList.add('message-box');
+
+            if (isError) {
+                element.classList.add('error-message');
+            } else if (isWarning) {
+                element.classList.add('warning-message');
+            } else {
+                element.classList.add('bg-blue-100', 'border-blue-500', 'text-blue-900');
+            }
+        }
+
+        /**
+         * Hides a status message element.
+         * @param {HTMLElement} element - The HTML element to hide.
+         */
+        function hideStatusMessage(element) {
+            element.classList.add('hidden');
+        }
+
+        /**
+         * Formats a date string for display.
+         * @param {string} dateString - The date string to format.
+         * @returns {string} Formatted date.
+         */
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        }
+
+        /**
+         * Populates a select element with user options.
+         * @param {HTMLSelectElement} selectElement - The select element to populate.
+         * @param {Array<Object>} users - Array of user objects.
+         * @param {string} [defaultValue=''] - The value of the option to pre-select.
+         * @param {boolean} [includeNoneOption=false] - Whether to include a "None" option.
+         */
+        function populateSelect(selectElement, items, valueKey, textKey, defaultValue = '', includeNoneOption = false) {
+            selectElement.innerHTML = '';
+            if (includeNoneOption) {
+                const noneOption = document.createElement('option');
+                noneOption.value = '';
+                noneOption.textContent = 'None';
+                selectElement.appendChild(noneOption);
+            }
+            items.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item[valueKey];
+                option.textContent = item[textKey];
+                if (item[valueKey] === defaultValue) {
+                    option.selected = true;
+                }
+                selectElement.appendChild(option);
+            });
+        }
+
+        // --- Data Fetching Functions (using mock data) ---
+
+        /**
+         * Simulates fetching a single project's details.
+         * @param {string} projectId - The ID of the project to fetch.
+         * @returns {Promise<Object>} The project object.
+         */
+        async function fetchProjectDetails(projectId) {
+            // In a real app, this would be a fetch call to your backend:
+            // const response = await fetch(`${API_BASE_URL}/projects/findOne/${projectId}`);
+            // ...
+            return new Promise(resolve => setTimeout(() => {
+                if (projectId === MOCK_PROJECT_DETAILS._id) {
+                    resolve(MOCK_PROJECT_DETAILS);
+                } else {
+                    resolve(null); // Or reject with an error if project not found
+                }
+            }, 500)); // Simulate network delay
+        }
+
+        /**
+         * Simulates fetching all users.
+         * @returns {Promise<Array<Object>>} Array of user objects.
+         */
+        async function fetchAllUsers() {
+            // In a real app, this would be a fetch call to your backend:
+            // const response = await fetch(`${API_BASE_URL}/allUsers`);
+            // ...
+            return new Promise(resolve => setTimeout(() => resolve(MOCK_USERS), 300));
+        }
+
+        /**
+         * Simulates fetching goals for the current project.
+         * @returns {Promise<Array<Object>>} Array of goal objects.
+         */
+        async function fetchProjectGoals() {
+            // In a real app, this would be a fetch call to your backend:
+            // const response = await fetch(`${API_BASE_URL}/goals?projectId=${currentProjectId}`);
+            // ...
+            return new Promise(resolve => setTimeout(() => {
+                const filteredGoals = MOCK_GOALS.filter(goal => goal.projectId === currentProjectId);
+                resolve(filteredGoals);
+            }, 400));
+        }
+
+        /**
+         * Simulates fetching tasks for the current project.
+         * @returns {Promise<Array<Object>>} Array of task objects.
+         */
+        async function fetchProjectTasks() {
+            // In a real app, this would be a fetch call to your backend:
+            // const response = await fetch(`${API_BASE_URL}/tasks/find?projectId=${currentProjectId}`);
+            // ...
+            return new Promise(resolve => setTimeout(() => {
+                const filteredTasks = MOCK_TASKS.filter(task => task.projectId === currentProjectId);
+                resolve(filteredTasks);
+            }, 450));
+        }
+
+        /**
+         * Simulates fetching progress updates for the current project.
+         * @returns {Promise<Array<Object>>} Array of progress update objects.
+         */
+        async function fetchProgressUpdates() {
+            // In a real app, this would be a fetch call to your backend:
+            // const response = await fetch(`${API_BASE_URL}/progress-updates?projectId=${currentProjectId}`);
+            // ...
+            return new Promise(resolve => setTimeout(() => {
+                const filteredUpdates = MOCK_PROGRESS_UPDATES.filter(update => update.projectId === currentProjectId);
+                resolve(filteredUpdates);
+            }, 350));
+        }
+
+        // --- Rendering Functions ---
+
+        /**
+         * Renders the main project details.
+         * @param {Object} project - The project object.
+         */
+        function renderProjectDetails(project) {
+            projectNameElem.textContent = project.name;
+            projectDescriptionElem.textContent = project.description;
+            projectBudgetElem.textContent = project.budget ? project.budget.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : 'N/A';
+            projectDatesElem.textContent = `${formatDate(project.startDate)} - ${formatDate(project.endDate)}`;
+
+            projectStatusElem.textContent = project.status;
+            projectStatusElem.className = `status-badge status-${project.status.toLowerCase().replace(/\s/g, '-')}`;
+
+            projectPriorityElem.textContent = project.priority;
+            projectPriorityElem.className = `priority-badge priority-${project.priority.toLowerCase()}`;
+
+            projectManagerElem.textContent = project.manager ? project.manager.username : 'N/A';
+            projectTeamMembersElem.textContent = project.teamMembers && project.teamMembers.length > 0
+                ? project.teamMembers.map(member => member.username).join(', ')
+                : 'None';
+
+            projectDetailsContent.classList.remove('hidden');
+        }
+
+        /**
+         * Creates an HTML card element for a single goal.
+         * @param {Object} goal - The goal object.
+         * @returns {HTMLElement} The created goal card element.
+         */
+        function createGoalCard(goal) {
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.innerHTML = `
+                <h4>${goal.title}</h4>
+                <p>${goal.description || 'No description.'}</p>
+                <p>Due: ${formatDate(goal.dueDate)}</p>
+                <p>Assigned To: ${goal.assignedTo ? goal.assignedTo.username : 'N/A'}</p>
+                <span class="status-small status-${goal.status.toLowerCase().replace(/\s/g, '-')}">${goal.status}</span>
+            `;
+            return card;
+        }
+
+        /**
+         * Creates an HTML card element for a single task.
+         * @param {Object} task - The task object.
+         * @returns {HTMLElement} The created task card element.
+         */
+        function createTaskCard(task) {
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.innerHTML = `
+                <h4>${task.title}</h4>
+                <p>${task.description || 'No description.'}</p>
+                <p>Due: ${formatDate(task.dueDate)}</p>
+                <p>Assigned To: ${task.assignedTo ? task.assignedTo.username : 'N/A'}</p>
+                <p>Goal: ${task.goalId ? task.goalId.title : 'None'}</p>
+                <span class="status-small status-${task.status.toLowerCase().replace(/\s/g, '-')}">${task.status}</span>
+                <span class="priority-badge priority-${task.priority.toLowerCase()}" style="margin-left: 0.5rem;">${task.priority}</span>
+            `;
+            return card;
+        }
+
+        /**
+         * Creates an HTML card element for a single progress update.
+         * @param {Object} update - The progress update object.
+         * @returns {HTMLElement} The created update card element.
+         */
+        function createProgressUpdateCard(update) {
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.innerHTML = `
+                <h4>Update on ${formatDate(update.date)}</h4>
+                <p>${update.description}</p>
+                <p>By: ${update.updatedBy ? update.updatedBy.username : 'N/A'}</p>
+            `;
+            return card;
+        }
+
+        /**
+         * Renders goals into the goals list container.
+         * @param {Array<Object>} goals - Array of goal objects.
+         */
+        function renderGoals(goals) {
+            goalsList.innerHTML = '';
+            if (goals.length === 0) {
+                goalsList.innerHTML = '<p class="message-box warning-message">No goals found for this project.</p>';
+            } else {
+                goals.forEach(goal => goalsList.appendChild(createGoalCard(goal)));
+            }
+        }
+
+        /**
+         * Renders tasks into the tasks list container.
+         * @param {Array<Object>} tasks - Array of task objects.
+         */
+        function renderTasks(tasks) {
+            tasksList.innerHTML = '';
+            if (tasks.length === 0) {
+                tasksList.innerHTML = '<p class="message-box warning-message">No tasks found for this project.</p>';
+            } else {
+                tasks.forEach(task => tasksList.appendChild(createTaskCard(task)));
+            }
+        }
+
+        /**
+         * Renders progress updates into the progress updates list container.
+         * @param {Array<Object>} updates - Array of progress update objects.
+         */
+        function renderProgressUpdates(updates) {
+            progressUpdatesList.innerHTML = '';
+            if (updates.length === 0) {
+                progressUpdatesList.innerHTML = '<p class="message-box warning-message">No progress updates found for this project.</p>';
+            } else {
+                updates.forEach(update => progressUpdatesList.appendChild(createProgressUpdateCard(update)));
+            }
+        }
+
+        // --- Event Handlers ---
+
+        /**
+         * Handles tab switching.
+         * @param {Event} event - The click event.
+         */
+        function handleTabClick(event) {
+            tabButtons.forEach(button => button.classList.remove('active'));
+            tabContents.forEach(content => content.classList.add('hidden'));
+
+            event.target.classList.add('active');
+            const targetTabId = event.target.dataset.tab + 'TabContent';
+            document.getElementById(targetTabId).classList.remove('hidden');
+
+            // Re-render content for the activated tab
+            if (event.target.dataset.tab === 'goals') {
+                renderGoals(projectGoals); // Use already fetched mock data
+            } else if (event.target.dataset.tab === 'tasks') {
+                renderTasks(MOCK_TASKS.filter(task => task.projectId === currentProjectId)); // Filter mock tasks
+            } else if (event.target.dataset.tab === 'progress-updates') {
+                renderProgressUpdates(MOCK_PROGRESS_UPDATES.filter(update => update.projectId === currentProjectId)); // Filter mock updates
+            }
+        }
+
+        // --- Form Submission Handlers (using alerts for mock data) ---
+
+        async function handleGoalFormSubmit(event) {
+            event.preventDefault();
+            const formData = new FormData(goalForm);
+            const goalData = Object.fromEntries(formData.entries());
+            goalData.projectId = currentProjectId;
+            goalData._id = 'newmockgoal' + Date.now(); // Generate a unique ID for mock
+            goalData.assignedTo = allUsers.find(u => u._id === goalData.assignedTo); // Populate assignedTo for display
+
+            MOCK_GOALS.push(goalData); // Add to mock data
+            alert('Goal creation simulated: ' + JSON.stringify(goalData, null, 2));
+            goalForm.reset();
+            goalFormSection.classList.add('hidden');
+            renderGoals(MOCK_GOALS.filter(g => g.projectId === currentProjectId)); // Re-render goals
+            populateSelect(taskGoalSelect, MOCK_GOALS.filter(g => g.projectId === currentProjectId), '_id', 'title', '', true); // Update task goal dropdown
+        }
+
+        async function handleTaskFormSubmit(event) {
+            event.preventDefault();
+            const formData = new FormData(taskForm);
+            const taskData = Object.fromEntries(formData.entries());
+            taskData.projectId = currentProjectId;
+            taskData._id = 'newmocktask' + Date.now(); // Generate a unique ID for mock
+            taskData.assignedTo = allUsers.find(u => u._id === taskData.assignedTo); // Populate assignedTo for display
+            taskData.goalId = projectGoals.find(g => g._id === taskData.goalId) || null; // Populate goalId for display
+
+            MOCK_TASKS.push(taskData); // Add to mock data
+            alert('Task creation simulated: ' + JSON.stringify(taskData, null, 2));
+            taskForm.reset();
+            taskFormSection.classList.add('hidden');
+            renderTasks(MOCK_TASKS.filter(t => t.projectId === currentProjectId)); // Re-render tasks
+        }
+
+        async function handleProgressUpdateFormSubmit(event) {
+            event.preventDefault();
+            const formData = new FormData(progressUpdateForm);
+            const updateData = Object.fromEntries(formData.entries());
+            updateData.projectId = currentProjectId;
+            updateData._id = 'newmockupdate' + Date.now(); // Generate a unique ID for mock
+            updateData.date = new Date().toISOString(); // Set current date
+            updateData.updatedBy = allUsers.length > 0 ? allUsers[0] : { _id: 'mockuser_default', username: 'Default User' }; // Use first user or default mock
+
+            MOCK_PROGRESS_UPDATES.push(updateData); // Add to mock data
+            alert('Progress update simulated: ' + JSON.stringify(updateData, null, 2));
+            progressUpdateForm.reset();
+            progressUpdateFormSection.classList.add('hidden');
+            renderProgressUpdates(MOCK_PROGRESS_UPDATES.filter(u => u.projectId === currentProjectId)); // Re-render updates
+        }
+
+
+        // --- Initialization ---
+
+        /**
+         * Initializes the page by loading mock project details and related data.
+         */
+        async function initializePage() {
+            hideStatusMessage(errorMessage);
+            displayStatusMessage(loadingMessage, 'Loading project details...');
+            projectDetailsContent.classList.add('hidden');
+
+            const urlParams = new URLSearchParams(window.location.search);
+            currentProjectId = urlParams.get('id') || MOCK_PROJECT_DETAILS._id; // Use mock ID if no ID in URL
+
+            const project = await fetchProjectDetails(currentProjectId);
+            if (!project) {
+                displayStatusMessage(errorMessage, 'Mock project not found for the given ID.', true);
+                hideStatusMessage(loadingMessage);
+                return;
+            }
+
+            allUsers = MOCK_USERS; // Use mock users
+            projectGoals = MOCK_GOALS.filter(g => g.projectId === currentProjectId); // Filter mock goals for this project
+
+            renderProjectDetails(project);
+
+            // Populate user dropdowns
+            populateSelect(goalAssignedToSelect, allUsers, '_id', 'username', '', true);
+            populateSelect(taskAssignedToSelect, allUsers, '_id', 'username', '', true);
+            populateSelect(taskGoalSelect, projectGoals, '_id', 'title', '', true);
+
+            // Render initial tab content (Goals)
+            renderGoals(projectGoals);
+
+            hideStatusMessage(loadingMessage);
+        }
+
+        // Add Event Listeners
+        tabButtons.forEach(button => {
+            button.addEventListener('click', handleTabClick);
+        });
+
+        addGoalBtn.addEventListener('click', () => goalFormSection.classList.remove('hidden'));
+        cancelGoalFormBtn.addEventListener('click', () => goalFormSection.classList.add('hidden'));
+        goalForm.addEventListener('submit', handleGoalFormSubmit);
+
+        addTaskBtn.addEventListener('click', () => taskFormSection.classList.remove('hidden'));
+        cancelTaskFormBtn.addEventListener('click', () => taskFormSection.classList.add('hidden'));
+        taskForm.addEventListener('submit', handleTaskFormSubmit);
+
+        addProgressUpdateBtn.addEventListener('click', () => progressUpdateFormSection.classList.remove('hidden'));
+        cancelProgressUpdateFormBtn.addEventListener('click', () => progressUpdateFormSection.classList.add('hidden'));
+        progressUpdateForm.addEventListener('submit', handleProgressUpdateFormSubmit);
+
+        backToProjectsBtn.addEventListener('click', () => {
+            window.location.href = '/myProjects'; // Go back to the main projects dashboard
+        });
+
+        // Initialize on page load
+        window.onload = initializePage;
+    </script>
+</body>
+</html>

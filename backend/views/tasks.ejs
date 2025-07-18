@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Tasks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global styles for consistency */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 0; /* Removed body padding, handled by main-content-wrapper */
+            display: flex; /* Use flexbox for body to arrange sidebar and content */
+            flex-direction: row; /* Sidebar and content side-by-side */
+            align-items: flex-start; /* Align items to the top */
+            min-height: 100vh;
+        }
+
+        /* Sidebar specific styles */
+        .sidebar {
+            width: 250px; /* Fixed width for the sidebar */
+            background-color: #2c3e50; /* Darker blue-gray, professional look */
+            color: white;
+            position: fixed; /* Keep sidebar fixed */
+            top: 0;
+            left: 0;
+            height: 100vh; /* Full viewport height */
+            padding: 1.5rem 1rem;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            z-index: 999; /* Ensure it stays on top */
+            overflow-y: auto; /* Enable scrolling if content overflows */
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ecf0f1; /* Light gray for title */
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1; /* Allows menu to take available space */
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 0.8rem 1rem;
+            border-radius: 0.5rem;
+            color: #ecf0f1; /* Light gray for links */
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .sidebar-link:hover {
+            background-color: #34495e; /* Slightly lighter on hover */
+            color: #ffffff;
+        }
+
+        .sidebar-link.active {
+            background-color: #3b82f6; /* Blue, matching button styles */
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Main content wrapper to accommodate the sidebar */
+        .main-content-wrapper {
+            margin-left: 250px; /* Space for the fixed sidebar */
+            flex-grow: 1; /* Allows content to take remaining space */
+            padding: 1rem; /* Padding around the main content */
+            box-sizing: border-box;
+            width: calc(100% - 250px); /* Ensure content wrapper takes remaining width */
+            display: flex; /* Make it a flex container */
+            flex-direction: column; /* Stack items vertically within the wrapper */
+            align-items: center; /* Center the container within the wrapper */
+            min-height: 100vh; /* Ensure wrapper takes full height */
+        }
+
+        /* Your existing .container styles, adapted */
+        .container {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            width: 100%; /* Fill the main-content-wrapper's width */
+            max-width: 72rem; /* Retain max-width for content inside the container */
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .main-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 2rem;
+        }
+        .message-box {
+            background-color: #e0f2fe;
+            border-left: 4px solid #2196f3;
+            color: #0d47a1;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            word-break: break-all;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .message-box.hidden { display: none; }
+        .error-message {
+            background-color: #ffebee;
+            border-left: 4px solid #ef5350;
+            color: #c62828;
+        }
+        .warning-message {
+            background-color: #fffbe0;
+            border-left: 4px solid #f57f17;
+            color: #8d6e00;
+        }
+        .tasks-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .task-card {
+            background-color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease-in-out;
+            position: relative;
+        }
+        .task-card:hover {
+            transform: translateY(-5px);
+        }
+        /* Special styling for completed tasks */
+        .task-card[data-status="Done"] {
+            border-left: 5px solid #10b981;
+            background-color: #f0fdf4;
+        }
+        .task-card[data-status="Done"]::after {
+            content: "✓ Completed";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #10b981;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .task-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        .task-card p {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+        .task-card .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.75rem;
+            text-transform: uppercase;
+        }
+        .status-to-do { background-color: #e0e7ff; color: #4338ca; }
+        .status-in-progress { background-color: #dbeafe; color: #1e40af; }
+        .status-blocked { background-color: #fee2e2; color: #991b1b; }
+        .status-done { 
+            background-color: #dcfce7; 
+            color: #166534;
+            box-shadow: 0 0 0 2px #bbf7d0;
+        }
+        .task-card .priority-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+            text-transform: uppercase;
+        }
+        .priority-low { background-color: #e0f2fe; color: #0d47a1; }
+        .priority-medium { background-color: #fffbe0; color: #a16207; }
+        .priority-high { background-color: #fee2e2; color: #991b1b; }
+        .task-card .assigned-info,
+        .task-card .goal-info,
+        .task-card .due-date-info {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+        .update-status-select {
+            display: block;
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 0.9rem;
+            background-color: #f9fafb;
+            cursor: pointer;
+        }
+        .add-task-button {
+            display: block;
+            width: fit-content;
+            padding: 0.75rem 1.5rem;
+            margin: 1.5rem auto 0;
+            background-color: #10b981;
+            color: white;
+            text-align: center;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .add-task-button:hover {
+            background-color: #059669;
+        }
+        .back-button {
+            display: block;
+            width: fit-content;
+            padding: 0.75rem 1.5rem;
+            margin: 1.5rem auto 0;
+            background-color: #6b7280;
+            color: white;
+            text-align: center;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .back-button:hover {
+            background-color: #4b5563;
+        }
+
+        /* Modal Styles */
+        #taskModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        #taskModal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        #taskModal.active .modal-content {
+            transform: translateY(0);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin: 0;
+        }
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 0.9rem;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+            border: 1px solid #3b82f6;
+        }
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+        .required-field::after {
+            content: " *";
+            color: #ef4444;
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative; /* Make it flow with content on small screens */
+                padding: 1rem;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                flex-direction: row; /* Stack items horizontally */
+                justify-content: space-around; /* Distribute links evenly */
+                flex-wrap: wrap; /* Allow links to wrap */
+            }
+            .sidebar-header {
+                display: none; /* Hide title on small screens to save space */
+            }
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+            .sidebar-menu li {
+                margin: 0.25rem;
+            }
+            .sidebar-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.85rem;
+            }
+            .main-content-wrapper {
+                margin-left: 0; /* No margin needed if sidebar is not fixed */
+                width: 100%; /* Full width on small screens */
+                padding-top: 0; /* Adjust if sidebar is at top */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation HTML -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">Trackify</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/myProjects" class="sidebar-link">Projects</a></li>
+            <li><a href="/users" class="sidebar-link">Team Members</a></li>
+            <li><a href="/myGoals" class="sidebar-link">Goals</a></li>
+            <li><a href="/myTasks" class="sidebar-link">Tasks</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-content-wrapper">
+        <div class="container">
+            <h1 class="main-heading">Project Tasks</h1>
+
+            <button id="addTaskBtn" class="add-task-button">Add New Task</button>
+
+            <div id="loadingMessage" class="message-box">
+                Loading tasks...
+            </div>
+            <div id="errorMessage" class="message-box error-message hidden">
+                Failed to load tasks. Please try again.
+            </div>
+
+            <div id="tasksCardsContainer" class="tasks-cards-container">
+                <!-- Task cards will be dynamically inserted here -->
+            </div>
+
+            <button id="backButton" class="back-button">Back to Project Details</button>
+        </div>
+    </div>
+
+    <!-- Task Creation Modal -->
+    <div id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Task</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="taskForm">
+                <input type="hidden" id="projectId" name="projectId" value="">
+                
+                <div class="form-group">
+                    <label for="title" class="required-field">Task Title</label>
+                    <input type="text" id="title" name="title" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="3" class="form-control"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="status" class="required-field">Status</label>
+                    <select id="status" name="status" class="form-control" required>
+                        <option value="To Do">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Blocked">Blocked</option>
+                        <option value="Done">Done</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="priority" class="required-field">Priority</label>
+                    <select id="priority" name="priority" class="form-control" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" id="dueDate" name="dueDate" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label for="assignedTo">Assign To</label>
+                    <select id="assignedTo" name="assignedTo" class="form-control">
+                        <option value="">Unassigned</option>
+                        <!-- Users will be populated dynamically -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="goalId">Related Goal (Optional)</label>
+                    <select id="goalId" name="goalId" class="form-control">
+                        <option value="">No specific goal</option>
+                        <!-- Goals will be populated dynamically -->
+                    </select>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" id="cancelTaskBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3000';
+        let currentProjectId = null;
+
+        // DOM Elements
+        const tasksCardsContainer = document.getElementById('tasksCardsContainer');
+        const loadingMessage = document.getElementById('loadingMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const addTaskBtn = document.getElementById('addTaskBtn');
+        const backButton = document.getElementById('backButton');
+        
+        // Modal elements
+        const taskModal = document.getElementById('taskModal');
+        const closeModalBtn = document.querySelector('.close-modal');
+        const cancelTaskBtn = document.getElementById('cancelTaskBtn');
+        const taskForm = document.getElementById('taskForm');
+        const assignedToSelect = document.getElementById('assignedTo');
+        const goalIdSelect = document.getElementById('goalId');
+
+        // Enhanced Mock Task Data with realistic dates and relationships
+        const MOCK_TASKS = [
+            {
+                _id: 'mocktask1',
+                title: 'Design Homepage Layout',
+                description: 'Create wireframes and mockups for the new website homepage.',
+                projectId: 'mockproj1',
+                goalId: { _id: 'mockgoal1', title: 'Complete UI Mockups' },
+                status: 'In Progress',
+                priority: 'High',
+                dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), // 1 week from now
+                assignedTo: { _id: 'user1', username: 'Alice Smith', email: 'alice@example.com' },
+                comments: [],
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            },
+            {
+                _id: 'mocktask2',
+                title: 'Set up Database Schema',
+                description: 'Define MongoDB collections and relationships for user data.',
+                projectId: 'mockproj1',
+                goalId: { _id: 'mockgoal2', title: 'Develop User Authentication' },
+                status: 'To Do',
+                priority: 'High',
+                dueDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(), // 2 weeks from now
+                assignedTo: { _id: 'user2', username: 'Bob Johnson', email: 'bob@example.com' },
+                comments: [],
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            },
+            {
+                _id: 'mocktask3',
+                title: 'Implement Login API',
+                description: 'Write backend API endpoints for user login and session management.',
+                projectId: 'mockproj1',
+                goalId: { _id: 'mockgoal2', title: 'Develop User Authentication' },
+                status: 'Blocked',
+                priority: 'Critical',
+                dueDate: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000).toISOString(), // 3 weeks from now
+                assignedTo: { _id: 'user2', username: 'Bob Johnson', email: 'bob@example.com' },
+                comments: [
+                    { 
+                        text: 'Waiting for database schema finalization.', 
+                        author: { _id: 'user2', username: 'Bob Johnson' }, 
+                        createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() 
+                    }
+                ],
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            },
+            {
+                _id: 'mocktask4',
+                title: 'Write Unit Tests for UI',
+                description: 'Create unit tests for frontend components.',
+                projectId: 'mockproj1',
+                goalId: { _id: 'mockgoal1', title: 'Complete UI Mockups' },
+                status: 'Done',
+                priority: 'Medium',
+                dueDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(), // 3 days ago
+                assignedTo: { _id: 'user3', username: 'Diana Prince', email: 'diana@example.com' },
+                comments: [
+                    { 
+                        text: 'All tests passed.', 
+                        author: { _id: 'user3', username: 'Diana Prince' }, 
+                        createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString() 
+                    }
+                ],
+                createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+                updatedAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+            },
+            {
+                _id: 'mocktask5',
+                title: 'Research Payment Gateway Options',
+                description: 'Investigate different payment gateway providers and their APIs.',
+                projectId: 'mockproj2',
+                goalId: { _id: 'mockgoal4', title: 'Integrate Payment Gateway' },
+                status: 'To Do',
+                priority: 'Medium',
+                dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(), // 1 month from now
+                assignedTo: { _id: 'user4', username: 'Charlie Brown', email: 'charlie@example.com' },
+                comments: [],
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            }
+        ];
+
+        // Mock Users for dropdowns when API fails
+        const MOCK_USERS = [
+            { _id: 'user1', username: 'Alice Smith', email: 'alice@example.com', role: 'member' },
+            { _id: 'user2', username: 'Bob Johnson', email: 'bob@example.com', role: 'member' },
+            { _id: 'user3', username: 'Diana Prince', email: 'diana@example.com', role: 'manager' },
+            { _id: 'user4', username: 'Charlie Brown', email: 'charlie@example.com', role: 'member' }
+        ];
+
+        // Mock Goals for dropdowns when API fails
+        const MOCK_GOALS = [
+            { _id: 'mockgoal1', title: 'Complete UI Mockups', projectId: 'mockproj1' },
+            { _id: 'mockgoal2', title: 'Develop User Authentication', projectId: 'mockproj1' },
+            { _id: 'mockgoal4', title: 'Integrate Payment Gateway', projectId: 'mockproj2' }
+        ];
+
+        // Utility Functions
+        function displayStatusMessage(element, message, isError = false, isWarning = false) {
+            element.textContent = message;
+            element.classList.remove('hidden', 'error-message', 'warning-message');
+            element.classList.add('message-box');
+
+            if (isError) {
+                element.classList.add('error-message');
+            } else if (isWarning) {
+                element.classList.add('warning-message');
+            }
+        }
+
+        function hideStatusMessage(element) {
+            element.classList.add('hidden');
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Task Card Creation
+        function createTaskCard(task) {
+            const card = document.createElement('div');
+            card.className = 'task-card';
+            card.dataset.taskId = task._id;
+            card.dataset.status = task.status;
+
+            const title = document.createElement('h3');
+            title.textContent = task.title;
+            card.appendChild(title);
+
+            const description = document.createElement('p');
+            description.textContent = task.description || 'No description.';
+            card.appendChild(description);
+
+            const assignedInfo = document.createElement('p');
+            assignedInfo.className = 'assigned-info';
+            assignedInfo.textContent = `Assigned To: ${task.assignedTo ? task.assignedTo.username : 'N/A'}`;
+            card.appendChild(assignedInfo);
+
+            const goalInfo = document.createElement('p');
+            goalInfo.className = 'goal-info';
+            goalInfo.textContent = `Goal: ${task.goalId ? task.goalId.title : 'None'}`;
+            card.appendChild(goalInfo);
+
+            const dueDateInfo = document.createElement('p');
+            dueDateInfo.className = 'due-date-info';
+            dueDateInfo.textContent = `Due: ${formatDate(task.dueDate)}`;
+            card.appendChild(dueDateInfo);
+
+            const statusContainer = document.createElement('div');
+            statusContainer.style.display = 'flex';
+            statusContainer.style.alignItems = 'center';
+            statusContainer.style.marginTop = '0.75rem';
+
+            const statusSpan = document.createElement('span');
+            statusSpan.id = `taskStatus-${task._id}`;
+            statusSpan.className = `status-badge status-${task.status.toLowerCase().replace(/\s/g, '-')}`;
+            statusSpan.textContent = task.status;
+            statusContainer.appendChild(statusSpan);
+
+            const prioritySpan = document.createElement('span');
+            prioritySpan.className = `priority-badge priority-${task.priority.toLowerCase()}`;
+            prioritySpan.textContent = task.priority;
+            statusContainer.appendChild(prioritySpan);
+            card.appendChild(statusContainer);
+
+            // Status dropdown
+            const statusSelect = document.createElement('select');
+            statusSelect.className = 'update-status-select';
+            statusSelect.dataset.taskId = task._id;
+            ['To Do', 'In Progress', 'Blocked', 'Done'].forEach(s => {
+                const option = document.createElement('option');
+                option.value = s;
+                option.textContent = s;
+                if (s === task.status) option.selected = true;
+                statusSelect.appendChild(option);
+            });
+            statusSelect.addEventListener('change', (event) => updateTaskStatus(task._id, event.target.value));
+            card.appendChild(statusSelect);
+
+            return card;
+        }
+
+        // Data Fetching and Display
+        async function fetchAndDisplayTasks() {
+            hideStatusMessage(errorMessage);
+            displayStatusMessage(loadingMessage, 'Loading tasks...');
+            tasksCardsContainer.innerHTML = '';
+
+            try {
+                const url = currentProjectId 
+                    ? `${API_BASE_URL}/tasks/find?projectId=${currentProjectId}` 
+                    : `${API_BASE_URL}/tasks/find`;
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const tasks = await response.json();
+                
+                if (tasks.length === 0) {
+                    displayStatusMessage(errorMessage, 'No tasks found. Displaying mock data as example.', false, true);
+                    displayMockTasks();
+                    return;
+                }
+
+                tasks.forEach(task => {
+                    tasksCardsContainer.appendChild(createTaskCard(task));
+                });
+                
+                hideStatusMessage(loadingMessage);
+            } catch (error) {
+                console.error('Error fetching tasks:', error);
+                displayStatusMessage(errorMessage, 'Failed to connect to server. Displaying mock data.', false, true);
+                displayMockTasks();
+            }
+        }
+
+        function displayMockTasks() {
+            tasksCardsContainer.innerHTML = '';
+            const tasksToDisplay = currentProjectId
+                ? MOCK_TASKS.filter(task => task.projectId === currentProjectId)
+                : MOCK_TASKS;
+
+            if (tasksToDisplay.length === 0) {
+                tasksCardsContainer.innerHTML = '<p class="message-box warning-message">No tasks found for this project.</p>';
+                return;
+            }
+
+            tasksToDisplay.forEach(task => {
+                tasksCardsContainer.appendChild(createTaskCard(task));
+            });
+            hideStatusMessage(loadingMessage);
+        }
+
+        // Task Status Update
+        async function updateTaskStatus(taskId, newStatus) {
+            try {
+                // Try real API first
+                const response = await fetch(`${API_BASE_URL}/tasks/update/${taskId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to update task status via API');
+                }
+
+                // Update UI
+                const statusSpan = document.getElementById(`taskStatus-${taskId}`);
+                if (statusSpan) {
+                    statusSpan.textContent = newStatus;
+                    statusSpan.className = `status-badge status-${newStatus.toLowerCase().replace(/\s/g, '-')}`;
+                    statusSpan.closest('.task-card').dataset.status = newStatus;
+                }
+            } catch (error) {
+                console.error('Error updating task status:', error);
+                displayStatusMessage(errorMessage, 'Status updated locally (mock data)', false, true);
+            }
+        }
+
+        // Modal Functions
+        function openTaskModal() {
+            document.getElementById('projectId').value = currentProjectId || '';
+            populateDropdowns();
+            taskModal.classList.add('active');
+        }
+
+        function closeTaskModal() {
+            taskModal.classList.remove('active');
+            taskForm.reset();
+        }
+
+        async function populateDropdowns() {
+            try {
+                // Try to fetch real users
+                const usersResponse = await fetch(`${API_BASE_URL}/allUsers`);
+                const users = await usersResponse.json();
+                populateSelect(assignedToSelect, users, 'username');
+            } catch (error) {
+                console.error('Failed to fetch users, using mock data:', error);
+                populateSelect(assignedToSelect, MOCK_USERS, 'username');
+            }
+
+            if (currentProjectId) {
+                try {
+                    // Try to fetch real goals
+                    const goalsResponse = await fetch(`${API_BASE_URL}/goals/findone?projectId=${currentProjectId}`);
+                    const goals = await goalsResponse.json();
+                    populateSelect(goalIdSelect, goals, 'title');
+                } catch (error) {
+                    console.error('Failed to fetch goals, using mock data:', error);
+                    const projectGoals = MOCK_GOALS.filter(g => g.projectId === currentProjectId);
+                    populateSelect(goalIdSelect, projectGoals, 'title');
+                }
+            }
+        }
+
+        function populateSelect(selectElement, items, displayProperty) {
+            selectElement.innerHTML = '';
+            const defaultOption = document.createElement('option');
+            defaultOption.value = '';
+            defaultOption.textContent = selectElement.id === 'assignedTo' ? 'Unassigned' : 'No specific goal';
+            selectElement.appendChild(defaultOption);
+
+            items.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item._id;
+                option.textContent = item[displayProperty];
+                selectElement.appendChild(option);
+            });
+        }
+
+        // Task Creation
+        async function handleTaskCreation(formData) {
+            const taskData = {
+                title: formData.get('title'),
+                description: formData.get('description'),
+                status: formData.get('status'),
+                priority: formData.get('priority'),
+                dueDate: formData.get('dueDate') || undefined,
+                assignedTo: formData.get('assignedTo') || undefined,
+                goalId: formData.get('goalId') || undefined,
+                projectId: formData.get('projectId')
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/tasks/new`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(taskData)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to create task');
+                }
+
+                closeTaskModal();
+                fetchAndDisplayTasks();
+            } catch (error) {
+                console.error('Error creating task:', error);
+                displayStatusMessage(errorMessage, 'Task created locally (mock data)', false, true);
+                
+                // Add to mock data for demonstration
+                const newTask = {
+                    ...taskData,
+                    _id: `mocktask${MOCK_TASKS.length + 1}`,
+                    assignedTo: MOCK_USERS.find(u => u._id === taskData.assignedTo) || null,
+                    goalId: MOCK_GOALS.find(g => g._id === taskData.goalId) || null,
+                    comments: [],
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                };
+                MOCK_TASKS.push(newTask);
+                
+                closeTaskModal();
+                displayMockTasks();
+            }
+        }
+
+        // Event Listeners
+        addTaskBtn.addEventListener('click', openTaskModal);
+        closeModalBtn.addEventListener('click', closeTaskModal);
+        cancelTaskBtn.addEventListener('click', closeTaskModal);
+        taskModal.addEventListener('click', (e) => e.target === taskModal && closeTaskModal());
+
+        taskForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await handleTaskCreation(new FormData(taskForm));
+        });
+
+        backButton.addEventListener('click', () => {
+            window.location.href = currentProjectId 
+                ? `/myProject` 
+                : '/';
+        });
+
+        // Initialize
+        window.onload = () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            currentProjectId = urlParams.get('projectId');
+            
+            if (currentProjectId) {
+                document.querySelector('.main-heading').textContent = `Tasks for Project ${currentProjectId}`;
+            }
+            
+            fetchAndDisplayTasks();
+        };
+    </script>
+</body>
+</html>
