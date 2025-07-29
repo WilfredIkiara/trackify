@@ -11,28 +11,28 @@
             font-family: 'Inter', sans-serif;
             background-color: #f0f4f8; /* Light blue-gray background */
             margin: 0;
-            padding: 0; /* Removed body padding, handled by main-content-wrapper */
-            display: flex; /* Use flexbox for body to arrange sidebar and content */
-            flex-direction: row; /* Sidebar and content side-by-side */
-            align-items: flex-start; /* Align items to the top */
+            padding: 0;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
             min-height: 100vh;
         }
 
         /* Sidebar specific styles */
         .sidebar {
-            width: 250px; /* Fixed width for the sidebar */
+            width: 250px;
             background-color: #2c3e50; /* Darker blue-gray, professional look */
             color: white;
-            position: fixed; /* Keep sidebar fixed */
+            position: fixed;
             top: 0;
             left: 0;
-            height: 100vh; /* Full viewport height */
+            height: 100vh;
             padding: 1.5rem 1rem;
             box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
             display: flex;
             flex-direction: column;
-            z-index: 999; /* Ensure it stays on top */
-            overflow-y: auto; /* Enable scrolling if content overflows */
+            z-index: 999;
+            overflow-y: auto;
         }
 
         .sidebar-header {
@@ -45,14 +45,14 @@
         .sidebar-title {
             font-size: 1.8rem;
             font-weight: 700;
-            color: #ecf0f1; /* Light gray for title */
+            color: #ecf0f1;
         }
 
         .sidebar-menu {
             list-style: none;
             padding: 0;
             margin: 0;
-            flex-grow: 1; /* Allows menu to take available space */
+            flex-grow: 1;
         }
 
         .sidebar-menu li {
@@ -63,46 +63,44 @@
             display: block;
             padding: 0.8rem 1rem;
             border-radius: 0.5rem;
-            color: #ecf0f1; /* Light gray for links */
+            color: #ecf0f1;
             text-decoration: none;
             font-weight: 500;
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         .sidebar-link:hover {
-            background-color: #34495e; /* Slightly lighter on hover */
+            background-color: #34495e;
             color: #ffffff;
         }
 
         .sidebar-link.active {
-            background-color: #3b82f6; /* Blue, matching button styles */
+            background-color: #3b82f6;
             color: white;
             font-weight: 600;
         }
 
         /* Main content wrapper to accommodate the sidebar */
         .main-content-wrapper {
-            margin-left: 250px; /* Space for the fixed sidebar */
-            flex-grow: 1; /* Allows content to take remaining space */
-            padding: 1rem; /* Padding around the main content */
+            margin-left: 250px;
+            flex-grow: 1;
+            padding: 1rem;
             box-sizing: border-box;
-            width: calc(100% - 250px); /* Ensure content wrapper takes remaining width */
-            display: flex; /* Make it a flex container */
-            flex-direction: column; /* Stack items vertically within the wrapper */
-            align-items: center; /* Center the container within the wrapper */
-            min-height: 100vh; /* Ensure wrapper takes full height */
+            width: calc(100% - 250px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
         }
 
-        /* Your existing .container styles, adapted */
         .container {
             background-color: #ffffff;
             padding: 2rem;
             border-radius: 0.75rem;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            width: 100%; /* Fill the main-content-wrapper's width */
-            max-width: 72rem; /* Retain max-width for content inside the container */
+            width: 100%;
+            max-width: 72rem;
             box-sizing: border-box;
-            /* margin: 2rem; */
         }
 
         .main-heading {
@@ -137,13 +135,13 @@
         }
         .goals-cards-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid for goals */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 1.5rem;
         }
         .goal-card {
             background-color: #ffffff;
             padding: 1.5rem;
-            margin: .8rem ;
+            margin: .8rem;
             border-radius: 0.5rem;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             border: 1px solid #e5e7eb;
@@ -176,9 +174,9 @@
             text-transform: uppercase;
         }
         /* Status colors - consistent with projectDetails.ejs */
-        .status-not-started { background-color: #e0e7ff; color: #4338ca; } /* Indigo-100, Indigo-800 */
-        .status-in-progress { background-color: #dbeafe; color: #1e40af; } /* Blue-100, Blue-800 */
-        .status-completed { background-color: #dcfce7; color: #166534; } /* Green-100, Green-800 */
+        .status-not-started { background-color: #e0e7ff; color: #4338ca; }
+        .status-in-progress { background-color: #dbeafe; color: #1e40af; }
+        .status-completed { background-color: #dcfce7; color: #166534; }
 
         .goal-card .assigned-info {
             font-size: 0.85rem;
@@ -252,20 +250,136 @@
             background-color: #4b5563;
         }
 
+        /* Modal Styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 2.5rem;
+            border: 1px solid #888;
+            border-radius: 0.75rem;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.75rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .modal-content h2 {
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            box-sizing: border-box;
+            font-size: 1rem;
+            color: #374151;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-actions button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border: none;
+        }
+
+        .form-actions .submit-btn {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .form-actions .submit-btn:hover {
+            background-color: #059669;
+        }
+
+        .form-actions .cancel-btn {
+            background-color: #e5e7eb;
+            color: #4b5563;
+        }
+
+        .form-actions .cancel-btn:hover {
+            background-color: #d1d5db;
+        }
+
         /* Responsive adjustments for smaller screens */
         @media (max-width: 768px) {
+            body {
+                flex-direction: column; /* Stack sidebar and content vertically */
+            }
             .sidebar {
                 width: 100%;
                 height: auto;
-                position: relative; /* Make it flow with content on small screens */
+                position: relative;
                 padding: 1rem;
                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-                flex-direction: row; /* Stack items horizontally */
-                justify-content: space-around; /* Distribute links evenly */
-                flex-wrap: wrap; /* Allow links to wrap */
+                flex-direction: row;
+                justify-content: space-around;
+                flex-wrap: wrap;
             }
             .sidebar-header {
-                display: none; /* Hide title on small screens to save space */
+                display: none;
             }
             .sidebar-menu {
                 display: flex;
@@ -281,9 +395,12 @@
                 font-size: 0.85rem;
             }
             .main-content-wrapper {
-                margin-left: 0; /* No margin needed if sidebar is not fixed */
-                width: 100%; /* Full width on small screens */
-                padding-top: 0; /* Adjust if sidebar is at top */
+                margin-left: 0;
+                width: 100%;
+                padding-top: 0;
+            }
+            .modal-content {
+                padding: 1.5rem;
             }
         }
     </style>
@@ -312,10 +429,7 @@
             <div id="loadingMessage" class="message-box">
                 Loading goals...
             </div>
-            <div id="errorMessage" class="message-box error-message hidden">
-                Failed to load goals. Please try again.
-            </div>
-
+            <div id="statusMessageBox" class="message-box hidden"></div>
             <div id="goalsCardsContainer" class="goals-cards-container">
                 <!-- Goal cards will be dynamically inserted here -->
             </div>
@@ -324,62 +438,74 @@
         </div>
     </div>
 
+    <!-- Add Goal Modal -->
+    <div id="addGoalModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Add New Goal</h2>
+            <form id="addGoalForm">
+                <div class="form-group">
+                    <label for="goalTitle">Title</label>
+                    <input type="text" id="goalTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="goalDescription">Description</label>
+                    <textarea id="goalDescription"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="goalProjectId">Project</label>
+                    <select id="goalProjectId" required>
+                        <!-- Projects will be loaded here -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="goalStatus">Status</label>
+                    <select id="goalStatus">
+                        <option value="Not Started">Not Started</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="goalDueDate">Due Date</label>
+                    <input type="date" id="goalDueDate">
+                </div>
+                <div class="form-group">
+                    <label for="goalAssignedTo">Assigned To</label>
+                    <select id="goalAssignedTo">
+                        <option value="">(Unassigned)</option>
+                        <!-- Users will be loaded here -->
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn">Cancel</button>
+                    <button type="submit" class="submit-btn">Add Goal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         const API_BASE_URL = 'http://localhost:3000'; // Your Node.js server URL
-
-        // Mock Data
-        const MOCK_GOALS = [
-            {
-                _id: 'goal1',
-                title: 'Complete Phase 1 UI/UX Design',
-                description: 'Finalize all wireframes and high-fidelity mockups for the initial release.',
-                status: 'In Progress',
-                dueDate: '2024-07-31',
-                assignedTo: { _id: 'user1', username: 'Alice Smith' },
-                projectId: 'proj1'
-            },
-            {
-                _id: 'goal2',
-                title: 'Develop Core Backend APIs',
-                description: 'Implement all necessary API endpoints for user management, project creation, and task handling.',
-                status: 'Not Started',
-                dueDate: '2024-08-15',
-                assignedTo: { _id: 'user2', username: 'Bob Johnson' },
-                projectId: 'proj1'
-            },
-            {
-                _id: 'goal3',
-                title: 'Integrate Payment Gateway',
-                description: 'Set up and test Stripe integration for subscription payments.',
-                status: 'Completed',
-                dueDate: '2024-06-30',
-                assignedTo: { _id: 'user3', username: 'Charlie Brown' },
-                projectId: 'proj2'
-            },
-            {
-                _id: 'goal4',
-                title: 'Perform Security Audit',
-                description: 'Conduct a comprehensive security audit of the entire application.',
-                status: 'In Progress',
-                dueDate: '2024-08-20',
-                assignedTo: { _id: 'user1', username: 'Alice Smith' },
-                projectId: 'proj2'
-            }
-        ];
-
-        const MOCK_USERS = [
-            { _id: 'user1', username: 'Alice Smith', email: 'alice.s@example.com', role: 'manager' },
-            { _id: 'user2', username: 'Bob Johnson', email: 'bob.j@example.com', role: 'member' },
-            { _id: 'user3', username: 'Charlie Brown', email: 'charlie.b@example.com', role: 'admin' },
-            { _id: 'user4', username: 'Diana Prince', email: 'diana.p@example.com', role: 'member' }
-        ];
 
         // DOM Elements
         const goalsCardsContainer = document.getElementById('goalsCardsContainer');
         const loadingMessage = document.getElementById('loadingMessage');
-        const errorMessage = document.getElementById('errorMessage');
+        const statusMessageBox = document.getElementById('statusMessageBox'); // Renamed for general use
         const addGoalBtn = document.getElementById('addGoalBtn');
         const backButton = document.getElementById('backButton');
+
+        // Modal Elements
+        const addGoalModal = document.getElementById('addGoalModal');
+        const closeButton = addGoalModal.querySelector('.close-button');
+        const addGoalForm = document.getElementById('addGoalForm');
+        const cancelBtn = addGoalForm.querySelector('.cancel-btn');
+        const goalTitleInput = document.getElementById('goalTitle');
+        const goalDescriptionTextarea = document.getElementById('goalDescription');
+        const goalProjectIdSelect = document.getElementById('goalProjectId');
+        const goalStatusSelect = document.getElementById('goalStatus');
+        const goalDueDateInput = document.getElementById('goalDueDate');
+        const goalAssignedToSelect = document.getElementById('goalAssignedTo');
 
         // --- Utility Functions ---
 
@@ -393,15 +519,17 @@
         function displayStatusMessage(element, message, isError = false, isWarning = false) {
             element.textContent = message;
             element.classList.remove('hidden', 'error-message', 'warning-message');
-            element.classList.add('message-box');
+            element.classList.add('message-box'); // Ensure base style is always present
+
+            // Remove previous type classes
+            element.classList.remove('error-message', 'warning-message');
 
             if (isError) {
                 element.classList.add('error-message');
             } else if (isWarning) {
                 element.classList.add('warning-message');
-            } else {
-                // Default blue styling
             }
+            element.style.display = 'block'; // Ensure it's visible
         }
 
         /**
@@ -410,16 +538,22 @@
          */
         function hideStatusMessage(element) {
             element.classList.add('hidden');
+            element.style.display = 'none'; // Ensure it's hidden
         }
 
         /**
-         * Formats a date string for display.
-         * @param {string} dateString - The date string to format.
+         * Formats a date string from MySQL DATETIME for display.
+         * @param {string} dateString - The date string from the database.
          * @returns {string} Formatted date.
          */
         function formatDate(dateString) {
             if (!dateString) return 'N/A';
-            return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            // Ensure the date string is parsed correctly, especially for MySQL DATETIME
+            const date = new Date(dateString.replace(' ', 'T')); // Convert to ISO-like format for reliable parsing
+            if (isNaN(date.getTime())) { // Check if date is invalid
+                return 'Invalid Date';
+            }
+            return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
         }
 
         // --- Goal Card Rendering ---
@@ -446,6 +580,7 @@
             status.textContent = goal.status;
             card.appendChild(status);
 
+            // Access assignedTo as an object directly
             if (goal.assignedTo && goal.assignedTo.username) {
                 const assignedInfo = document.createElement('p');
                 assignedInfo.className = 'assigned-info';
@@ -465,7 +600,11 @@
             if (goal.status === 'Completed') {
                 updateButton.classList.add('completed');
             }
-            updateButton.onclick = () => updateGoalStatus(goal._id, 'Completed');
+            updateButton.onclick = () => {
+                if (confirm(`Are you sure you want to mark "${goal.title}" as Completed?`)) {
+                    updateGoalStatus(goal.id, 'Completed');
+                }
+            };
             card.appendChild(updateButton);
 
             return card;
@@ -478,8 +617,9 @@
         function renderGoals(goals) {
             goalsCardsContainer.innerHTML = '';
             if (goals.length === 0) {
-                goalsCardsContainer.innerHTML = '<p class="message-box warning-message">No goals found.</p>';
+                displayStatusMessage(statusMessageBox, 'No goals found.', false, true);
             } else {
+                hideStatusMessage(statusMessageBox);
                 goals.forEach(goal => {
                     const goalCard = createGoalCard(goal);
                     goalsCardsContainer.appendChild(goalCard);
@@ -487,58 +627,191 @@
             }
         }
 
-        // --- Data Fetching (Mock) ---
+        // --- Data Fetching from Backend ---
 
         /**
-         * Simulates fetching all goals.
-         * @returns {Promise<Array<Object>>} Array of goal objects.
+         * Fetches all goals from the backend and displays them.
          */
         async function fetchAndDisplayGoals() {
-            hideStatusMessage(errorMessage);
+            hideStatusMessage(statusMessageBox);
             displayStatusMessage(loadingMessage, 'Loading goals...');
-            goalsCardsContainer.innerHTML = '';
+            goalsCardsContainer.innerHTML = ''; // Clear existing goals
 
             try {
-                // Simulate API call for goals
-                // In a real app, this would be: const response = await fetch(`${API_BASE_URL}/allGoals`);
-                // const goals = await response.json();
-                const goals = MOCK_GOALS; // Using mock data directly
-
-                if (goals.length === 0) {
-                    displayStatusMessage(errorMessage, 'No goals found. Displaying mock data as example.', false, true);
+                const response = await fetch(`${API_BASE_URL}/goals/findone`);
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
                 }
+                const goals = await response.json();
                 renderGoals(goals);
                 hideStatusMessage(loadingMessage);
-
             } catch (error) {
-                console.error('Network or unexpected error fetching goals:', error);
+                console.error('Error fetching goals:', error);
                 hideStatusMessage(loadingMessage);
-                displayStatusMessage(errorMessage, 'Failed to load goals. Displaying mock data.', true);
-                renderGoals(MOCK_GOALS); // Fallback to mock data on error
+                displayStatusMessage(statusMessageBox, `Failed to load goals: ${error.message}`, true);
+                goalsCardsContainer.innerHTML = ''; // Ensure no old data is shown
             }
         }
 
-        // --- Goal Status Update (Mock) ---
-        function updateGoalStatus(goalId, newStatus) {
-            const goalIndex = MOCK_GOALS.findIndex(goal => goal._id === goalId);
-            if (goalIndex !== -1) {
-                MOCK_GOALS[goalIndex].status = newStatus;
-                alert(`Goal "${MOCK_GOALS[goalIndex].title}" status updated to: ${newStatus} (mock data).`);
-                renderGoals(MOCK_GOALS); // Re-render to reflect changes
+        /**
+         * Updates a goal's status on the backend.
+         * @param {string} goalId - The ID of the goal to update.
+         * @param {string} newStatus - The new status for the goal.
+         */
+        async function updateGoalStatus(goalId, newStatus) {
+            hideStatusMessage(statusMessageBox);
+            displayStatusMessage(statusMessageBox, 'Updating goal status...', false, false);
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/goals/Update/${goalId}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ status: newStatus }),
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+                }
+
+                const updatedGoal = await response.json();
+                displayStatusMessage(statusMessageBox, `Goal "${updatedGoal.title}" updated to "${updatedGoal.status}".`, false, false);
+                // Re-fetch all goals to update the UI
+                await fetchAndDisplayGoals();
+            } catch (error) {
+                console.error('Error updating goal status:', error);
+                displayStatusMessage(statusMessageBox, `Failed to update goal status: ${error.message}`, true);
             }
         }
+
+        /**
+         * Fetches all projects from the backend to populate the dropdown.
+         */
+        async function fetchProjectsForDropdown() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/allProjects`);
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+                }
+                const projects = await response.json();
+                goalProjectIdSelect.innerHTML = '';
+                projects.forEach(project => {
+                    const option = document.createElement('option');
+                    option.value = project.id; // MySQL IDs are numbers
+                    option.textContent = project.name;
+                    goalProjectIdSelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error fetching projects for dropdown:', error);
+                displayStatusMessage(statusMessageBox, `Failed to load projects for goal creation: ${error.message}`, true);
+            }
+        }
+
+        /**
+         * Fetches all users from the backend to populate the dropdown.
+         */
+        async function fetchUsersForDropdown() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/allUsers`);
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+                }
+                const users = await response.json();
+                goalAssignedToSelect.innerHTML = '<option value="">(Unassigned)</option>'; // Add unassigned option
+                users.forEach(user => {
+                    const option = document.createElement('option');
+                    option.value = user.id; // MySQL IDs are numbers
+                    option.textContent = user.username;
+                    goalAssignedToSelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error fetching users for dropdown:', error);
+                displayStatusMessage(statusMessageBox, `Failed to load users for goal creation: ${error.message}`, true);
+            }
+        }
+
+        /**
+         * Handles the submission of the add goal form.
+         * @param {Event} event - The form submission event.
+         */
+        async function addGoal(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            hideStatusMessage(statusMessageBox);
+            displayStatusMessage(statusMessageBox, 'Adding new goal...', false, false);
+
+            const newGoalData = {
+                title: goalTitleInput.value,
+                description: goalDescriptionTextarea.value,
+                projectId: parseInt(goalProjectIdSelect.value), // Convert to number for MySQL ID
+                status: goalStatusSelect.value,
+                dueDate: goalDueDateInput.value || null, // Send as string or null
+                assignedTo: goalAssignedToSelect.value ? parseInt(goalAssignedToSelect.value) : null // Convert to number or null
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/goals/create`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(newGoalData),
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+                }
+
+                const createdGoal = await response.json();
+                displayStatusMessage(statusMessageBox, `Goal "${createdGoal.title}" added successfully!`, false, false);
+                addGoalModal.style.display = 'none'; // Close the modal
+                addGoalForm.reset(); // Reset the form
+                await fetchAndDisplayGoals(); // Re-fetch and display all goals
+            } catch (error) {
+                console.error('Error adding goal:', error);
+                displayStatusMessage(statusMessageBox, `Failed to add goal: ${error.message}`, true);
+            }
+        }
+
 
         // --- Event Listeners ---
         addGoalBtn.addEventListener('click', () => {
-            alert('Redirecting to goal creation form (not implemented in this example).');
-            // In a real app, you'd open a modal or redirect to a new page
-            // For example: window.location.href = '/goals/new';
+            fetchProjectsForDropdown(); // Populate projects when modal opens
+            fetchUsersForDropdown(); // Populate users when modal opens
+            addGoalModal.style.display = 'flex'; // Show the modal
+            goalTitleInput.focus(); // Focus on the first input
         });
 
+        closeButton.addEventListener('click', () => {
+            addGoalModal.style.display = 'none'; // Hide the modal
+            addGoalForm.reset(); // Reset form when closing
+            hideStatusMessage(statusMessageBox); // Clear status message
+        });
+
+        cancelBtn.addEventListener('click', () => {
+            addGoalModal.style.display = 'none'; // Hide the modal
+            addGoalForm.reset(); // Reset form when cancelling
+            hideStatusMessage(statusMessageBox); // Clear status message
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target == addGoalModal) {
+                addGoalModal.style.display = 'none'; // Hide modal if clicked outside
+                addGoalForm.reset(); // Reset form
+                hideStatusMessage(statusMessageBox); // Clear status message
+            }
+        });
+
+        addGoalForm.addEventListener('submit', addGoal);
+
         backButton.addEventListener('click', () => {
-            // This button might go back to the project details if goals are filtered by project
-            // For now, it will go to the general projects page as per your navigation.
-            window.location.href = '/myProjects';
+            window.location.href = '/myProjects'; // Goes back to the general projects list
         });
 
         // Initialize on page load

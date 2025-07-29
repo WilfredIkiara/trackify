@@ -8,7 +8,7 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f0f4f8; /* Light blue-gray background */
+            background-color: #f0f4f8;
             margin: 0;
             padding: 0;
             display: flex;
@@ -23,7 +23,7 @@
             border-radius: 0.75rem;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
             width: 100%;
-            max-width: 450px; /* Max width for the signup form */
+            max-width: 450px;
             box-sizing: border-box;
             text-align: center;
         }
@@ -46,8 +46,7 @@
         }
         .form-group input[type="text"],
         .form-group input[type="email"],
-        .form-group input[type="password"],
-        .form-group select {
+        .form-group input[type="password"] {
             display: block;
             width: 100%;
             padding: 0.75rem;
@@ -58,21 +57,10 @@
             box-sizing: border-box;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
-        .form-group input[type="text"]:focus,
-        .form-group input[type="email"]:focus,
-        .form-group input[type="password"]:focus,
-        .form-group select:focus {
+        .form-group input:focus {
             outline: none;
             border-color: #3b82f6;
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-        }
-        .form-group select {
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'%3E%3C/path%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 0.75rem center;
-            background-size: 1.5em 1.5em;
-            padding-right: 2.5rem;
         }
         .signup-button {
             display: block;
@@ -103,34 +91,34 @@
             font-size: 0.9rem;
             word-break: break-all;
             text-align: center;
-            display: none; /* Hidden by default */
+            display: none;
         }
         .message-box.active {
             display: block;
         }
-        .success-message {
-            background-color: #dcfce7; /* Green-100 */
-            border-left: 4px solid #10b981; /* Green-500 */
-            color: #166534; /* Green-800 */
+        .message-box.success {
+            background-color: #dcfce7;
+            border-color: #10b981;
+            color: #166534;
         }
-        .login-link-container {
-            margin-top: 1.5rem;
+        .login-link {
+            margin-top: 1rem;
             font-size: 0.9rem;
             color: #4b5563;
         }
-        .login-link-container a {
+        .login-link a {
             color: #3b82f6;
             text-decoration: none;
             font-weight: 600;
         }
-        .login-link-container a:hover {
+        .login-link a:hover {
             text-decoration: underline;
         }
     </style>
 </head>
 <body>
     <div class="signup-container">
-        <h1 class="signup-heading">Create Your Trackify Account</h1>
+        <h1 class="signup-heading">Create Your Account</h1>
         <div id="signupMessage" class="message-box"></div>
 
         <form id="signupForm">
@@ -145,25 +133,10 @@
             <div class="form-group">
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" required>
-                <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;">
-                    Minimum 6 characters. In a real app, passwords would be hashed securely.
-                </p>
-            </div>
-            <div class="form-group">
-                <label for="role">Role</label>
-                <select id="role" name="role" required>
-                    <option value="member">Member</option>
-                    <option value="manager">Manager</option>
-                    <!-- Admin role is typically assigned by existing admins for security -->
-                </select>
-                <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;">
-                    Admin roles are typically assigned by an existing administrator.
-                </p>
             </div>
             <button type="submit" class="signup-button">Sign Up</button>
         </form>
-
-        <div class="login-link-container">
+        <div class="login-link">
             Already have an account? <a href="/login">Login here</a>
         </div>
     </div>
@@ -171,91 +144,58 @@
     <script>
         const signupForm = document.getElementById('signupForm');
         const signupMessage = document.getElementById('signupMessage');
+        const API_BASE_URL = 'http://localhost:3000/api'; // Your backend server URL
 
-        // Mock API endpoint for signup (replace with your actual backend endpoint)
-        const API_SIGNUP_URL = 'http://localhost:3000/signup'; 
-
-        /**
-         * Displays a message in the signup message box.
-         * @param {string} message - The message text.
-         * @param {boolean} isSuccess - True if it's a success message, false for error.
-         */
-        function displaySignupMessage(message, isSuccess) {
+        function showMessage(message, isError = true) {
             signupMessage.textContent = message;
-            signupMessage.classList.remove('error-message', 'success-message');
-            if (isSuccess) {
-                signupMessage.classList.add('success-message');
+            signupMessage.classList.remove('success');
+            if (isError) {
+                signupMessage.classList.add('active');
+                signupMessage.style.backgroundColor = '';
+                signupMessage.style.borderColor = '';
+                signupMessage.style.color = '';
             } else {
-                signupMessage.classList.add('error-message');
+                signupMessage.classList.remove('error-message');
+                signupMessage.classList.add('active', 'success');
             }
-            signupMessage.classList.add('active');
+        }
+
+        function hideMessage() {
+            signupMessage.classList.remove('active', 'success', 'error-message');
+            signupMessage.textContent = '';
         }
 
         signupForm.addEventListener('submit', async (event) => {
-            event.preventDefault(); // Prevent default form submission
+            event.preventDefault();
+            hideMessage();
 
             const username = document.getElementById('username').value;
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
-            const role = document.getElementById('role').value;
-
-            // Basic client-side validation
-            if (password.length < 6) {
-                displaySignupMessage('Password must be at least 6 characters long.', false);
-                return;
-            }
 
             try {
-                // In a real application, you would send this data to your Node.js backend.
-                // For this example, we'll simulate a successful/failed response.
-                
-                // Simulate network request
-                const mockResponse = await new Promise(resolve => setTimeout(() => {
-                    // Simulate a successful signup
-                    if (username && email && password && role) {
-                        resolve({ ok: true, message: 'User registered successfully!' });
-                    } else {
-                        // Simulate a failed signup (e.g., missing fields)
-                        resolve({ ok: false, message: 'Please fill in all required fields.' });
-                    }
-                }, 1000)); // Simulate 1 second network delay
-
-                // Replace the above mock with an actual fetch call to your backend:
-                /*
-                const response = await fetch(API_SIGNUP_URL, {
+                const response = await fetch(`${API_BASE_URL}/signup`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                     },
-                    body: JSON.stringify({ username, email, password, role }),
+                    body: JSON.stringify({ username, email, password }),
                 });
 
-                const result = await response.json();
+                const data = await response.json();
 
                 if (response.ok) {
-                    displaySignupMessage(result.message || 'Signup successful!', true);
-                    // Redirect to login page after successful signup
+                    showMessage(data.message || 'Registration successful! Redirecting to login...', false);
+                    signupForm.reset(); // Clear form fields
                     setTimeout(() => {
-                        window.location.href = '/login'; 
-                    }, 2000); // Redirect after 2 seconds
+                        window.location.href = '/login'; // Redirect to login page
+                    }, 2000);
                 } else {
-                    displaySignupMessage(result.message || 'Signup failed. Please try again.', false);
+                    showMessage(data.message || 'Registration failed. Please try again.', true);
                 }
-                */
-
-                // Using mock response for demonstration:
-                if (mockResponse.ok) {
-                    displaySignupMessage(mockResponse.message, true);
-                    setTimeout(() => {
-                        window.location.href = '/login'; 
-                    }, 2000); 
-                } else {
-                    displaySignupMessage(mockResponse.message, false);
-                }
-
             } catch (error) {
-                console.error('Signup error:', error);
-                displaySignupMessage('An unexpected error occurred. Please try again later.', false);
+                console.error('Error during signup:', error);
+                showMessage('An unexpected error occurred. Please try again later.', true);
             }
         });
     </script>

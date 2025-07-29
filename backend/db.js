@@ -1,20 +1,30 @@
+require('dotenv').config();
+const mysql = require('mysql2/promise');
 
-const mongoose = require('mongoose');
+// Create the pool (remove the individual connectDB function)
+const pool = mysql.createPool({
+  host: 'localhost',
+  user: 'root',
+  password: '',
+  database: 'trackify',
+  port: 3306,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
+});
 
-const MONGODB_URI = `mongodb+srv://hilalaflah:Passnow@2025@trackify.mongodb.net/project_tracker_db?retryWrites=true&w=majority`;
-
-const connectDB = async () => {
-    try {
-        await mongoose.connect(MONGODB_URI);
-        console.log('MongoDB Atlas connected successfully...');
-    } catch (err) {
-        console.error('MongoDB connection error:', err);
-
-        process.exit(1);
-    }
-};
+// Test the pool connection
+pool.getConnection()
+  .then(connection => {
+    console.log('MySQL XAMPP connected successfully via pool...');
+    connection.release();
+  })
+  .catch(err => {
+    console.error('MySQL pool connection error:', err);
+    process.exit(1);
+  });
 
 module.exports = {
-    connectDB,
-    mongoose
+  pool,
+  getConnection: () => pool.getConnection()
 };

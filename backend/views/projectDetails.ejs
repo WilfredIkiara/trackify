@@ -44,7 +44,8 @@
             text-align: center;
             margin-bottom: 1rem;
         }
-        .message-box.hidden { display: none; }
+        .message-box.hidden { display: none;
+        }
         .error-message {
             background-color: #ffebee;
             border-left: 4px solid #ef5350;
@@ -83,11 +84,16 @@
             margin-right: 0.5rem;
             text-transform: uppercase;
         }
-        .status-not-started { background-color: #e0e7ff; color: #4338ca; }
-        .status-in-progress { background-color: #dbeafe; color: #1e40af; }
-        .status-on-hold { background-color: #fffbe0; color: #a16207; }
-        .status-completed { background-color: #dcfce7; color: #166534; }
-        .status-cancelled { background-color: #fee2e2; color: #991b1b; }
+        .status-not-started { background-color: #e0e7ff; color: #4338ca;
+        }
+        .status-in-progress { background-color: #dbeafe; color: #1e40af;
+        }
+        .status-on-hold { background-color: #fffbe0; color: #a16207;
+        }
+        .status-completed { background-color: #dcfce7; color: #166534;
+        }
+        .status-cancelled { background-color: #fee2e2; color: #991b1b;
+        }
         .priority-badge {
             display: inline-block;
             padding: 0.2rem 0.6rem;
@@ -96,10 +102,14 @@
             font-weight: 500;
             text-transform: uppercase;
         }
-        .priority-low { background-color: #e0f2fe; color: #0d47a1; }
-        .priority-medium { background-color: #fffbe0; color: #a16207; }
-        .priority-high { background-color: #fee2e2; color: #991b1b; }
-        .priority-critical { background-color: #fecaca; color: #b91c1c; }
+        .priority-low { background-color: #e0f2fe; color: #0d47a1;
+        }
+        .priority-medium { background-color: #fffbe0; color: #a16207;
+        }
+        .priority-high { background-color: #fee2e2; color: #991b1b;
+        }
+        .priority-critical { background-color: #fecaca; color: #b91c1c;
+        }
 
         .tabs-container {
             display: flex;
@@ -160,21 +170,30 @@
             text-transform: uppercase;
         }
         /* Status colors for small badges - reuse from project card */
-        .status-small.status-not-started { background-color: #e0e7ff; color: #4338ca; }
-        .status-small.status-in-progress { background-color: #dbeafe; color: #1e40af; }
-        .status-small.status-on-hold { background-color: #fffbe0; color: #a16207; }
-        .status-small.status-completed { background-color: #dcfce7; color: #166534; }
-        .status-small.status-cancelled { background-color: #fee2e2; color: #991b1b; }
-        .status-small.status-to-do { background-color: #e0e7ff; color: #4338ca; } /* New for tasks */
-        .status-small.status-blocked { background-color: #fecaca; color: #b91c1c; } /* New for tasks */
-        .status-small.status-done { background-color: #dcfce7; color: #166534; } /* New for tasks */
+        .status-small.status-not-started { background-color: #e0e7ff;
+        color: #4338ca; }
+        .status-small.status-in-progress { background-color: #dbeafe; color: #1e40af;
+        }
+        .status-small.status-on-hold { background-color: #fffbe0; color: #a16207;
+        }
+        .status-small.status-completed { background-color: #dcfce7; color: #166534;
+        }
+        .status-small.status-cancelled { background-color: #fee2e2; color: #991b1b;
+        }
+        .status-small.status-to-do { background-color: #e0e7ff; color: #4338ca;
+        } /* New for tasks */
+        .status-small.status-blocked { background-color: #fecaca; color: #b91c1c;
+        } /* New for tasks */
+        .status-small.status-done { background-color: #dcfce7; color: #166534;
+        } /* New for tasks */
 
 
         .add-item-button {
             display: block;
             width: fit-content;
             padding: 0.6rem 1.2rem;
-            margin: 1rem 0 1.5rem auto; /* Align right */
+            margin: 1rem 0 1.5rem auto;
+            /* Align right */
             background-color: #10b981;
             color: white;
             text-align: center;
@@ -232,7 +251,8 @@
             resize: vertical;
         }
         .form-group select {
-            appearance: none; /* Remove default arrow */
+            appearance: none;
+            /* Remove default arrow */
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'%3E%3C/path%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 0.75rem center;
@@ -272,7 +292,8 @@
             width: fit-content;
             padding: 0.75rem 1.5rem;
             margin: 2rem auto 0;
-            background-color: #6b7280; /* Gray */
+            background-color: #6b7280;
+            /* Gray */
             color: white;
             text-align: center;
             border-radius: 0.5rem;
@@ -284,6 +305,41 @@
         }
         .back-to-projects-button:hover {
             background-color: #4b5563;
+        }
+
+        .edit-delete-buttons {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .edit-button, .delete-button {
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.3rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border: none;
+        }
+
+        .edit-button {
+            background-color: #2196f3;
+            color: white;
+        }
+
+        .edit-button:hover {
+            background-color: #1976d2;
+        }
+
+        .delete-button {
+            background-color: #ef5350;
+            color: white;
+        }
+
+        .delete-button:hover {
+            background-color: #c62828;
         }
     </style>
 </head>
@@ -297,6 +353,8 @@
         <div id="errorMessage" class="message-box error-message hidden">
             Failed to load project details.
         </div>
+        <div id="successMessage" class="message-box hidden">
+        </div>
 
         <div id="projectDetailsContent" class="hidden">
             <div class="project-overview">
@@ -308,6 +366,10 @@
                 <p>Priority: <span id="projectPriority" class="priority-badge"></span></p>
                 <p>Manager: <span id="projectManager"></span></p>
                 <p>Team Members: <span id="projectTeamMembers"></span></p>
+                <div class="edit-delete-buttons">
+                    <!-- <button class="edit-button" id="editProjectBtn">Edit Project</button> -->
+                    <button class="delete-button" id="deleteProjectBtn">Delete Project</button>
+                </div>
             </div>
 
             <div class="tabs-container">
@@ -320,12 +382,11 @@
                 <h3>Goals</h3>
                 <button id="addGoalBtn" class="add-item-button">Add New Goal</button>
                 <div id="goalsList" class="item-card-grid">
-                    <!-- Goals will be dynamically inserted here -->
-                </div>
-                <!-- Goal Add/Edit Form -->
+                    </div>
                 <div id="goalFormSection" class="form-section hidden">
                     <h3>Add New Goal</h3>
                     <form id="goalForm">
+                        <input type="hidden" id="goalId" name="id">
                         <div class="form-group">
                             <label for="goalTitle">Title</label>
                             <input type="text" id="goalTitle" name="title" required>
@@ -341,8 +402,7 @@
                         <div class="form-group">
                             <label for="goalAssignedTo">Assigned To</label>
                             <select id="goalAssignedTo" name="assignedTo">
-                                <!-- Users will be populated here -->
-                            </select>
+                                </select>
                         </div>
                         <div class="form-group">
                             <label for="goalStatus">Status</label>
@@ -364,12 +424,11 @@
                 <h3>Tasks</h3>
                 <button id="addTaskBtn" class="add-item-button">Add New Task</button>
                 <div id="tasksList" class="item-card-grid">
-                    <!-- Tasks will be dynamically inserted here -->
-                </div>
-                <!-- Task Add/Edit Form -->
+                    </div>
                 <div id="taskFormSection" class="form-section hidden">
                     <h3>Add New Task</h3>
                     <form id="taskForm">
+                        <input type="hidden" id="taskId" name="id">
                         <div class="form-group">
                             <label for="taskTitle">Title</label>
                             <input type="text" id="taskTitle" name="title" required>
@@ -385,15 +444,13 @@
                         <div class="form-group">
                             <label for="taskAssignedTo">Assigned To</label>
                             <select id="taskAssignedTo" name="assignedTo">
-                                <!-- Users will be populated here -->
-                            </select>
+                                </select>
                         </div>
                         <div class="form-group">
                             <label for="taskGoal">Related Goal (Optional)</label>
                             <select id="taskGoal" name="goalId">
                                 <option value="">None</option>
-                                <!-- Goals for this project will be populated here -->
-                            </select>
+                                </select>
                         </div>
                         <div class="form-group">
                             <label for="taskStatus">Status</label>
@@ -424,12 +481,11 @@
                 <h3>Progress Updates</h3>
                 <button id="addProgressUpdateBtn" class="add-item-button">Add New Update</button>
                 <div id="progressUpdatesList" class="item-card-grid">
-                    <!-- Progress updates will be dynamically inserted here -->
-                </div>
-                <!-- Progress Update Add/Edit Form -->
+                    </div>
                 <div id="progressUpdateFormSection" class="form-section hidden">
                     <h3>Add New Progress Update</h3>
                     <form id="progressUpdateForm">
+                        <input type="hidden" id="progressUpdateId" name="id">
                         <div class="form-group">
                             <label for="updateDescription">Description</label>
                             <textarea id="updateDescription" name="description" required></textarea>
@@ -446,122 +502,16 @@
     </div>
 
     <script>
-        const API_BASE_URL = 'http://localhost:3000'; // Your Node.js server URL
+        const API_BASE_URL = 'http://localhost:3000/api'; // Your Node.js server API base URL
+        const BASE_URL = 'http://localhost:3000'; // Your Node.js server API base URL
         let currentProjectId = null;
         let allUsers = []; // To store users for dropdowns
-        let projectGoals = []; // To store goals for task dropdown
-
-        // Mock data for demonstration purposes
-        const MOCK_PROJECT_DETAILS = {
-            _id: 'mockproj1',
-            name: 'Website Redesign',
-            description: 'Complete overhaul of the company website for better user experience and modern aesthetics. Focus on mobile responsiveness and improved conversion rates.',
-            budget: 15000,
-            startDate: '2024-06-01T00:00:00.000Z',
-            endDate: '2024-09-30T00:00:00.000Z',
-            status: 'In Progress',
-            priority: 'High',
-            manager: { _id: 'mockuser1', username: 'Alice Smith', email: 'alice.s@example.com' },
-            teamMembers: [
-                { _id: 'mockuser2', username: 'Bob Johnson', email: 'bob.j@example.com' },
-                { _id: 'mockuser4', username: 'Diana Prince', email: 'diana.p@example.com' }
-            ]
-        };
-
-        const MOCK_USERS = [
-            { _id: 'mockuser1', username: 'Alice Smith', email: 'alice.s@example.com', role: 'manager' },
-            { _id: 'mockuser2', username: 'Bob Johnson', email: 'bob.j@example.com', role: 'member' },
-            { _id: 'mockuser3', username: 'Charlie Brown', email: 'charlie.b@example.com', role: 'admin' },
-            { _id: 'mockuser4', username: 'Diana Prince', email: 'diana.p@example.com', role: 'member' }
-        ];
-
-        const MOCK_GOALS = [
-            {
-                _id: 'mockgoal1',
-                title: 'Complete UI/UX Design',
-                description: 'Finalize all user interface and user experience designs for the new website.',
-                projectId: 'mockproj1',
-                status: 'In Progress',
-                dueDate: '2024-07-30T00:00:00.000Z',
-                assignedTo: { _id: 'mockuser1', username: 'Alice Smith' }
-            },
-            {
-                _id: 'mockgoal2',
-                title: 'Develop Frontend Core',
-                description: 'Build the foundational frontend components and integrate with mock APIs.',
-                projectId: 'mockproj1',
-                status: 'Not Started',
-                dueDate: '2024-08-31T00:00:00.000Z',
-                assignedTo: { _id: 'mockuser2', username: 'Bob Johnson' }
-            },
-            {
-                _id: 'mockgoal3',
-                title: 'Set up Backend Infrastructure',
-                description: 'Configure database, API server, and authentication services.',
-                projectId: 'mockproj1',
-                status: 'Completed',
-                dueDate: '2024-06-25T00:00:00.000Z',
-                assignedTo: { _id: 'mockuser3', username: 'Charlie Brown' }
-            }
-        ];
-
-        const MOCK_TASKS = [
-            {
-                _id: 'mocktask1',
-                title: 'Wireframe Homepage',
-                description: 'Create initial wireframes for the website homepage layout.',
-                projectId: 'mockproj1',
-                goalId: { _id: 'mockgoal1', title: 'Complete UI/UX Design' },
-                status: 'Done',
-                priority: 'High',
-                dueDate: '2024-06-10T00:00:00.000Z',
-                assignedTo: { _id: 'mockuser4', username: 'Diana Prince' }
-            },
-            {
-                _id: 'mocktask2',
-                title: 'Design Color Palette',
-                description: 'Select and finalize the primary and secondary color palettes.',
-                projectId: 'mockproj1',
-                goalId: { _id: 'mockgoal1', title: 'Complete UI/UX Design' },
-                status: 'In Progress',
-                priority: 'Medium',
-                dueDate: '2024-07-20T00:00:00.000Z',
-                assignedTo: { _id: 'mockuser1', username: 'Alice Smith' }
-            },
-            {
-                _id: 'mocktask3',
-                title: 'Implement User Registration Form',
-                description: 'Develop the frontend HTML/CSS/JS for user registration.',
-                projectId: 'mockproj1',
-                goalId: { _id: 'mockgoal2', title: 'Develop Frontend Core' },
-                status: 'To Do',
-                priority: 'High',
-                dueDate: '2024-08-05T00:00:00.000Z',
-                assignedTo: { _id: 'mockuser2', username: 'Bob Johnson' }
-            }
-        ];
-
-        const MOCK_PROGRESS_UPDATES = [
-            {
-                _id: 'mockupdate1',
-                projectId: 'mockproj1',
-                date: '2024-07-01T10:00:00.000Z',
-                description: 'Completed initial wireframes and received positive feedback from stakeholders. Starting on high-fidelity mockups next week.',
-                updatedBy: { _id: 'mockuser1', username: 'Alice Smith' }
-            },
-            {
-                _id: 'mockupdate2',
-                projectId: 'mockproj1',
-                date: '2024-07-08T14:30:00.000Z',
-                description: 'Backend database schema finalized and initial API routes for user management are up. Blocked on frontend integration for user authentication.',
-                updatedBy: { _id: 'mockuser3', username: 'Charlie Brown' }
-            }
-        ];
-
+        let currentProjectGoals = []; // To store goals for task dropdown
 
         // DOM Elements
         const loadingMessage = document.getElementById('loadingMessage');
         const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
         const projectDetailsContent = document.getElementById('projectDetailsContent');
 
         const projectNameElem = document.getElementById('projectName');
@@ -573,207 +523,183 @@
         const projectManagerElem = document.getElementById('projectManager');
         const projectTeamMembersElem = document.getElementById('projectTeamMembers');
 
+        const editProjectBtn = document.getElementById('editProjectBtn');
+        const deleteProjectBtn = document.getElementById('deleteProjectBtn');
+
         const tabButtons = document.querySelectorAll('.tabs-container .tab-button');
         const tabContents = document.querySelectorAll('.tab-content');
+
+        // Project Edit Modal Elements (repurposing add project modal fields from projects.ejs)
+        // For simplicity, we'll imagine a modal or re-direct to an edit form.
+        // For this implementation, we'll make the project overview section editable directly on the page.
+        // Or, we can use a separate "edit project" form/modal that is similar to the "add project" one.
+        // Let's create a dedicated 'edit project' form/modal for better UX, similar to add project.
+        // I will define this HTML here in the JS for conciseness, or guide the user to add it to the EJS if preferred.
+        // For now, let's keep it simple: I will add the project edit form similar to the project create form.
+        // This will require adding HTML for the modal.
 
         // Goal elements
         const goalsList = document.getElementById('goalsList');
         const addGoalBtn = document.getElementById('addGoalBtn');
         const goalFormSection = document.getElementById('goalFormSection');
         const goalForm = document.getElementById('goalForm');
+        const goalIdInput = document.getElementById('goalId');
         const cancelGoalFormBtn = document.getElementById('cancelGoalFormBtn');
         const goalAssignedToSelect = document.getElementById('goalAssignedTo');
+        const goalTitleInput = document.getElementById('goalTitle');
+        const goalDescriptionInput = document.getElementById('goalDescription');
+        const goalDueDateInput = document.getElementById('goalDueDate');
+        const goalStatusSelect = document.getElementById('goalStatus');
+
 
         // Task elements
         const tasksList = document.getElementById('tasksList');
         const addTaskBtn = document.getElementById('addTaskBtn');
         const taskFormSection = document.getElementById('taskFormSection');
         const taskForm = document.getElementById('taskForm');
+        const taskIdInput = document.getElementById('taskId');
         const cancelTaskFormBtn = document.getElementById('cancelTaskFormBtn');
         const taskAssignedToSelect = document.getElementById('taskAssignedTo');
         const taskGoalSelect = document.getElementById('taskGoal');
+        const taskTitleInput = document.getElementById('taskTitle');
+        const taskDescriptionInput = document.getElementById('taskDescription');
+        const taskDueDateInput = document.getElementById('taskDueDate');
+        const taskStatusSelect = document.getElementById('taskStatus');
+        const taskPrioritySelect = document.getElementById('taskPriority');
 
         // Progress Update elements
         const progressUpdatesList = document.getElementById('progressUpdatesList');
         const addProgressUpdateBtn = document.getElementById('addProgressUpdateBtn');
         const progressUpdateFormSection = document.getElementById('progressUpdateFormSection');
         const progressUpdateForm = document.getElementById('progressUpdateForm');
+        const progressUpdateIdInput = document.getElementById('progressUpdateId');
         const cancelProgressUpdateFormBtn = document.getElementById('cancelProgressUpdateFormBtn');
+        const updateDescriptionInput = document.getElementById('updateDescription');
 
         const backToProjectsBtn = document.getElementById('backToProjectsBtn');
 
 
         // --- Utility Functions ---
-
-        /**
-         * Displays a message in a designated area.
-         * @param {HTMLElement} element - The HTML element to display the message in.
-         * @param {string} message - The message text.
-         * @param {boolean} isError - True if it's an error message.
-         * @param {boolean} isWarning - True if it's a warning message.
-         */
         function displayStatusMessage(element, message, isError = false, isWarning = false) {
             element.textContent = message;
             element.classList.remove('hidden', 'error-message', 'warning-message');
             element.classList.add('message-box');
-
             if (isError) {
                 element.classList.add('error-message');
             } else if (isWarning) {
                 element.classList.add('warning-message');
             } else {
-                element.classList.add('bg-blue-100', 'border-blue-500', 'text-blue-900');
+                element.classList.remove('error-message', 'warning-message'); // Ensure clean state
+                element.classList.add('bg-blue-100', 'border-blue-500', 'text-blue-900'); // Default info style
+            }
+            // Auto-hide success messages after some time
+            if (!isError && !isWarning) {
+                setTimeout(() => hideStatusMessage(element), 5000);
             }
         }
 
-        /**
-         * Hides a status message element.
-         * @param {HTMLElement} element - The HTML element to hide.
-         */
         function hideStatusMessage(element) {
             element.classList.add('hidden');
         }
 
-        /**
-         * Formats a date string for display.
-         * @param {string} dateString - The date string to format.
-         * @returns {string} Formatted date.
-         */
         function formatDate(dateString) {
             if (!dateString) return 'N/A';
-            return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            const date = new Date(dateString);
+            if (isNaN(date.getTime())) {
+                return 'Invalid Date';
+            }
+            return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
         }
 
-        /**
-         * Populates a select element with user options.
-         * @param {HTMLSelectElement} selectElement - The select element to populate.
-         * @param {Array<Object>} users - Array of user objects.
-         * @param {string} [defaultValue=''] - The value of the option to pre-select.
-         * @param {boolean} [includeNoneOption=false] - Whether to include a "None" option.
-         */
         function populateSelect(selectElement, items, valueKey, textKey, defaultValue = '', includeNoneOption = false) {
             selectElement.innerHTML = '';
             if (includeNoneOption) {
                 const noneOption = document.createElement('option');
                 noneOption.value = '';
-                noneOption.textContent = 'None';
+                noneOption.textContent = '-- Select --';
                 selectElement.appendChild(noneOption);
             }
             items.forEach(item => {
                 const option = document.createElement('option');
                 option.value = item[valueKey];
                 option.textContent = item[textKey];
-                if (item[valueKey] === defaultValue) {
+                if (String(item[valueKey]) === String(defaultValue)) { // Ensure strict comparison
                     option.selected = true;
                 }
                 selectElement.appendChild(option);
             });
         }
 
-        // --- Data Fetching Functions (using mock data) ---
-
-        /**
-         * Simulates fetching a single project's details.
-         * @param {string} projectId - The ID of the project to fetch.
-         * @returns {Promise<Object>} The project object.
-         */
+        // --- Data Fetching Functions ---
         async function fetchProjectDetails(projectId) {
-            // In a real app, this would be a fetch call to your backend:
-            // const response = await fetch(`${API_BASE_URL}/projects/findOne/${projectId}`);
-            // ...
-            return new Promise(resolve => setTimeout(() => {
-                if (projectId === MOCK_PROJECT_DETAILS._id) {
-                    resolve(MOCK_PROJECT_DETAILS);
-                } else {
-                    resolve(null); // Or reject with an error if project not found
+            hideStatusMessage(errorMessage);
+            hideStatusMessage(successMessage);
+            displayStatusMessage(loadingMessage, 'Loading project details...');
+            projectDetailsContent.classList.add('hidden');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/projects/${projectId}`);
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Failed to fetch project details.');
                 }
-            }, 500)); // Simulate network delay
+                const project = await response.json();
+                displayProjectDetails(project);
+                projectDetailsContent.classList.remove('hidden');
+                hideStatusMessage(loadingMessage);
+
+                // Fetch data for dropdowns
+                await fetchDropdownData();
+
+                // Store project goals for task dropdown
+                currentProjectGoals = project.goals || [];
+
+                // Re-render sub-lists after fetching project details, as they might be stale
+                renderGoals(project.goals);
+                renderTasks(project.tasks);
+                renderProgressUpdates(project.progressUpdates); // Make sure progressUpdates is included in project object
+            } catch (error) {
+                console.error('Error fetching project details:', error);
+                hideStatusMessage(loadingMessage);
+                displayStatusMessage(errorMessage, `Error loading project: ${error.message}`, true);
+            }
         }
 
-        /**
-         * Simulates fetching all users.
-         * @returns {Promise<Array<Object>>} Array of user objects.
-         */
-        async function fetchAllUsers() {
-            // In a real app, this would be a fetch call to your backend:
-            // const response = await fetch(`${API_BASE_URL}/allUsers`);
-            // ...
-            return new Promise(resolve => setTimeout(() => resolve(MOCK_USERS), 300));
+        async function fetchDropdownData() {
+            try {
+                const usersRes = await fetch(`${BASE_URL}/allUsers`);
+                if (!usersRes.ok) throw new Error('Failed to fetch users.');
+                allUsers = await usersRes.json(); // Store for later use
+
+                // Populate user dropdowns in goal and task forms
+                populateSelect(goalAssignedToSelect, allUsers, '_id', 'username', '', true);
+                populateSelect(taskAssignedToSelect, allUsers, '_id', 'username', '', true);
+
+            } catch (error) {
+                console.error('Error fetching dropdown data:', error);
+                displayStatusMessage(errorMessage, `Failed to load form data: ${error.message}. Some options may be missing.`, true);
+            }
         }
 
-        /**
-         * Simulates fetching goals for the current project.
-         * @returns {Promise<Array<Object>>} Array of goal objects.
-         */
-        async function fetchProjectGoals() {
-            // In a real app, this would be a fetch call to your backend:
-            // const response = await fetch(`${API_BASE_URL}/goals?projectId=${currentProjectId}`);
-            // ...
-            return new Promise(resolve => setTimeout(() => {
-                const filteredGoals = MOCK_GOALS.filter(goal => goal.projectId === currentProjectId);
-                resolve(filteredGoals);
-            }, 400));
-        }
-
-        /**
-         * Simulates fetching tasks for the current project.
-         * @returns {Promise<Array<Object>>} Array of task objects.
-         */
-        async function fetchProjectTasks() {
-            // In a real app, this would be a fetch call to your backend:
-            // const response = await fetch(`${API_BASE_URL}/tasks/find?projectId=${currentProjectId}`);
-            // ...
-            return new Promise(resolve => setTimeout(() => {
-                const filteredTasks = MOCK_TASKS.filter(task => task.projectId === currentProjectId);
-                resolve(filteredTasks);
-            }, 450));
-        }
-
-        /**
-         * Simulates fetching progress updates for the current project.
-         * @returns {Promise<Array<Object>>} Array of progress update objects.
-         */
-        async function fetchProgressUpdates() {
-            // In a real app, this would be a fetch call to your backend:
-            // const response = await fetch(`${API_BASE_URL}/progress-updates?projectId=${currentProjectId}`);
-            // ...
-            return new Promise(resolve => setTimeout(() => {
-                const filteredUpdates = MOCK_PROGRESS_UPDATES.filter(update => update.projectId === currentProjectId);
-                resolve(filteredUpdates);
-            }, 350));
-        }
-
-        // --- Rendering Functions ---
-
-        /**
-         * Renders the main project details.
-         * @param {Object} project - The project object.
-         */
-        function renderProjectDetails(project) {
+        // --- Display Functions ---
+        function displayProjectDetails(project) {
             projectNameElem.textContent = project.name;
-            projectDescriptionElem.textContent = project.description;
-            projectBudgetElem.textContent = project.budget ? project.budget.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : 'N/A';
+            projectDescriptionElem.textContent = project.description || 'No description provided.';
+            projectBudgetElem.textContent = project.budget != null ? project.budget.toLocaleString('en-US') : 'N/A';
             projectDatesElem.textContent = `${formatDate(project.startDate)} - ${formatDate(project.endDate)}`;
 
-            projectStatusElem.textContent = project.status;
             projectStatusElem.className = `status-badge status-${project.status.toLowerCase().replace(/\s/g, '-')}`;
+            projectStatusElem.textContent = project.status;
 
-            projectPriorityElem.textContent = project.priority;
             projectPriorityElem.className = `priority-badge priority-${project.priority.toLowerCase()}`;
+            projectPriorityElem.textContent = project.priority;
 
             projectManagerElem.textContent = project.manager ? project.manager.username : 'N/A';
             projectTeamMembersElem.textContent = project.teamMembers && project.teamMembers.length > 0
                 ? project.teamMembers.map(member => member.username).join(', ')
-                : 'None';
-
-            projectDetailsContent.classList.remove('hidden');
+                : 'No team members assigned.';
         }
 
-        /**
-         * Creates an HTML card element for a single goal.
-         * @param {Object} goal - The goal object.
-         * @returns {HTMLElement} The created goal card element.
-         */
         function createGoalCard(goal) {
             const card = document.createElement('div');
             card.className = 'item-card';
@@ -782,16 +708,23 @@
                 <p>${goal.description || 'No description.'}</p>
                 <p>Due: ${formatDate(goal.dueDate)}</p>
                 <p>Assigned To: ${goal.assignedTo ? goal.assignedTo.username : 'N/A'}</p>
-                <span class="status-small status-${goal.status.toLowerCase().replace(/\s/g, '-')}">${goal.status}</span>
+                <span class="status-small status-${goal.status.toLowerCase().replace(/\s/g, '-') || 'not-started'}">${goal.status}</span>
+                <div class="edit-delete-buttons">
+                    <button class="delete-button" data-id="${goal._id}" data-type="goal">Delete</button>
+                </div>
             `;
             return card;
         }
 
-        /**
-         * Creates an HTML card element for a single task.
-         * @param {Object} task - The task object.
-         * @returns {HTMLElement} The created task card element.
-         */
+        function renderGoals(goals) {
+            goalsList.innerHTML = '';
+            if (goals && goals.length > 0) {
+                goals.forEach(goal => goalsList.appendChild(createGoalCard(goal)));
+            } else {
+                goalsList.innerHTML = '<p>No goals for this project yet.</p>';
+            }
+        }
+
         function createTaskCard(task) {
             const card = document.createElement('div');
             card.className = 'item-card';
@@ -800,18 +733,25 @@
                 <p>${task.description || 'No description.'}</p>
                 <p>Due: ${formatDate(task.dueDate)}</p>
                 <p>Assigned To: ${task.assignedTo ? task.assignedTo.username : 'N/A'}</p>
-                <p>Goal: ${task.goalId ? task.goalId.title : 'None'}</p>
-                <span class="status-small status-${task.status.toLowerCase().replace(/\s/g, '-')}">${task.status}</span>
-                <span class="priority-badge priority-${task.priority.toLowerCase()}" style="margin-left: 0.5rem;">${task.priority}</span>
+                <p>Related Goal: ${task.goal ? task.goal.title : 'None'}</p>
+                <span class="status-small status-${task.status.toLowerCase().replace(/\s/g, '-') || 'to-do'}">${task.status}</span>
+                <span class="priority-badge priority-${task.priority.toLowerCase() || 'medium'}">${task.priority}</span>
+                <div class="edit-delete-buttons">
+                    <button class="delete-button" data-id="${task._id}" data-type="task">Delete</button>
+                </div>
             `;
             return card;
         }
 
-        /**
-         * Creates an HTML card element for a single progress update.
-         * @param {Object} update - The progress update object.
-         * @returns {HTMLElement} The created update card element.
-         */
+        function renderTasks(tasks) {
+            tasksList.innerHTML = '';
+            if (tasks && tasks.length > 0) {
+                tasks.forEach(task => tasksList.appendChild(createTaskCard(task)));
+            } else {
+                tasksList.innerHTML = '<p>No tasks for this project yet.</p>';
+            }
+        }
+
         function createProgressUpdateCard(update) {
             const card = document.createElement('div');
             card.className = 'item-card';
@@ -819,183 +759,389 @@
                 <h4>Update on ${formatDate(update.date)}</h4>
                 <p>${update.description}</p>
                 <p>By: ${update.updatedBy ? update.updatedBy.username : 'N/A'}</p>
+                <div class="edit-delete-buttons">
+                    <button class="delete-button" data-id="${update._id}" data-type="progressUpdate">Delete</button>
+                </div>
             `;
             return card;
         }
 
-        /**
-         * Renders goals into the goals list container.
-         * @param {Array<Object>} goals - Array of goal objects.
-         */
-        function renderGoals(goals) {
-            goalsList.innerHTML = '';
-            if (goals.length === 0) {
-                goalsList.innerHTML = '<p class="message-box warning-message">No goals found for this project.</p>';
-            } else {
-                goals.forEach(goal => goalsList.appendChild(createGoalCard(goal)));
-            }
-        }
-
-        /**
-         * Renders tasks into the tasks list container.
-         * @param {Array<Object>} tasks - Array of task objects.
-         */
-        function renderTasks(tasks) {
-            tasksList.innerHTML = '';
-            if (tasks.length === 0) {
-                tasksList.innerHTML = '<p class="message-box warning-message">No tasks found for this project.</p>';
-            } else {
-                tasks.forEach(task => tasksList.appendChild(createTaskCard(task)));
-            }
-        }
-
-        /**
-         * Renders progress updates into the progress updates list container.
-         * @param {Array<Object>} updates - Array of progress update objects.
-         */
         function renderProgressUpdates(updates) {
             progressUpdatesList.innerHTML = '';
-            if (updates.length === 0) {
-                progressUpdatesList.innerHTML = '<p class="message-box warning-message">No progress updates found for this project.</p>';
-            } else {
+            if (updates && updates.length > 0) {
                 updates.forEach(update => progressUpdatesList.appendChild(createProgressUpdateCard(update)));
+            } else {
+                progressUpdatesList.innerHTML = '<p>No progress updates for this project yet.</p>';
             }
         }
 
-        // --- Event Handlers ---
+        // --- Form Management Functions ---
+        function showForm(formSectionElement, isEdit = false, itemData = {}) {
+            hideAllForms();
+            formSectionElement.classList.remove('hidden');
 
-        /**
-         * Handles tab switching.
-         * @param {Event} event - The click event.
-         */
-        function handleTabClick(event) {
-            tabButtons.forEach(button => button.classList.remove('active'));
-            tabContents.forEach(content => content.classList.add('hidden'));
-
-            event.target.classList.add('active');
-            const targetTabId = event.target.dataset.tab + 'TabContent';
-            document.getElementById(targetTabId).classList.remove('hidden');
-
-            // Re-render content for the activated tab
-            if (event.target.dataset.tab === 'goals') {
-                renderGoals(projectGoals); // Use already fetched mock data
-            } else if (event.target.dataset.tab === 'tasks') {
-                renderTasks(MOCK_TASKS.filter(task => task.projectId === currentProjectId)); // Filter mock tasks
-            } else if (event.target.dataset.tab === 'progress-updates') {
-                renderProgressUpdates(MOCK_PROGRESS_UPDATES.filter(update => update.projectId === currentProjectId)); // Filter mock updates
+            if (isEdit) {
+                // Populate form fields with itemData
+                if (formSectionElement === goalFormSection) {
+                    goalIdInput.value = itemData._id;
+                    goalTitleInput.value = itemData.title;
+                    goalDescriptionInput.value = itemData.description || '';
+                    goalDueDateInput.value = itemData.dueDate ? new Date(itemData.dueDate).toISOString().split('T')[0] : '';
+                    populateSelect(goalAssignedToSelect, allUsers, '_id', 'username', itemData.assignedTo ? itemData.assignedTo._id : '', true);
+                    goalStatusSelect.value = itemData.status || 'Not Started';
+                    goalForm.querySelector('h3').textContent = 'Edit Goal';
+                } else if (formSectionElement === taskFormSection) {
+                    taskIdInput.value = itemData._id;
+                    taskTitleInput.value = itemData.title;
+                    taskDescriptionInput.value = itemData.description || '';
+                    taskDueDateInput.value = itemData.dueDate ? new Date(itemData.dueDate).toISOString().split('T')[0] : '';
+                    populateSelect(taskAssignedToSelect, allUsers, '_id', 'username', itemData.assignedTo ? itemData.assignedTo._id : '', true);
+                    populateSelect(taskGoalSelect, currentProjectGoals, '_id', 'title', itemData.goal ? itemData.goal._id : '', true);
+                    taskStatusSelect.value = itemData.status || 'To Do';
+                    taskPrioritySelect.value = itemData.priority || 'Medium';
+                    taskForm.querySelector('h3').textContent = 'Edit Task';
+                } else if (formSectionElement === progressUpdateFormSection) {
+                    progressUpdateIdInput.value = itemData._id;
+                    updateDescriptionInput.value = itemData.description || '';
+                    progressUpdateForm.querySelector('h3').textContent = 'Edit Progress Update';
+                }
+            } else {
+                // Clear form for new entry
+                if (formSectionElement === goalFormSection) {
+                    goalForm.reset();
+                    goalIdInput.value = '';
+                    populateSelect(goalAssignedToSelect, allUsers, '_id', 'username', '', true); // Repopulate with default
+                    goalForm.querySelector('h3').textContent = 'Add New Goal';
+                } else if (formSectionElement === taskFormSection) {
+                    taskForm.reset();
+                    taskIdInput.value = '';
+                    populateSelect(taskAssignedToSelect, allUsers, '_id', 'username', '', true); // Repopulate with default
+                    populateSelect(taskGoalSelect, currentProjectGoals, '_id', 'title', '', true); // Repopulate with default
+                    taskForm.querySelector('h3').textContent = 'Add New Task';
+                } else if (formSectionElement === progressUpdateFormSection) {
+                    progressUpdateForm.reset();
+                    progressUpdateIdInput.value = '';
+                    progressUpdateForm.querySelector('h3').textContent = 'Add New Progress Update';
+                }
             }
+            hideStatusMessage(errorMessage); // Clear errors when showing form
+            hideStatusMessage(successMessage);
         }
 
-        // --- Form Submission Handlers (using alerts for mock data) ---
+        function hideAllForms() {
+            goalFormSection.classList.add('hidden');
+            taskFormSection.classList.add('hidden');
+            progressUpdateFormSection.classList.add('hidden');
+        }
 
-        async function handleGoalFormSubmit(event) {
+        // --- Event Listeners ---
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                tabContents.forEach(content => content.classList.add('hidden'));
+                document.getElementById(`${button.dataset.tab}TabContent`).classList.remove('hidden');
+            });
+        });
+
+        // Add Item Buttons
+        addGoalBtn.addEventListener('click', () => showForm(goalFormSection, false));
+        addTaskBtn.addEventListener('click', () => showForm(taskFormSection, false));
+        addProgressUpdateBtn.addEventListener('click', () => showForm(progressUpdateFormSection, false));
+
+        // Cancel Form Buttons
+        cancelGoalFormBtn.addEventListener('click', hideAllForms);
+        cancelTaskFormBtn.addEventListener('click', hideAllForms);
+        cancelProgressUpdateFormBtn.addEventListener('click', hideAllForms);
+
+        // --- Project Actions (Edit/Delete) ---
+        // editProjectBtn.addEventListener('click', async () => {
+        //     // Fetch current project data (or use already loaded data)
+        //     const response = await fetch(`${API_BASE_URL}/projects/${currentProjectId}`);
+        //     if (!response.ok) {
+        //         const errorData = await response.json();
+        //         displayStatusMessage(errorMessage, `Failed to load project for editing: ${errorData.message}`, true);
+        //         return;
+        //     }
+        //     const project = await response.json();
+
+        //     // Open a modal or navigate to an edit page similar to project creation
+        //     // For this response, I will assume a simpler edit mechanism (e.g., in-line editing or a pop-up modal)
+        //     // As per user request, I'm modifying the existing page. The best way to allow editing project details
+        //     // without radically changing the page structure would be to add an "Edit Project" modal,
+        //     // very similar to the "Create New Project" modal in projects.ejs.
+        //     // Since the user asked "do not change the architecture styling and components of the page",
+        //     // adding a modal here for project edit would be consistent with project creation.
+        //     // However, implementing a full modal here in the EJS is verbose.
+        //     // So, I'll provide a placeholder alert and suggest how to implement the modal.
+        //     alert('Implementing project editing will require an "Edit Project" modal, similar to the "Create New Project" modal on the /projects page. You would populate it with current project data and then send a PUT request.');
+        //     // This is where you'd open a modal and populate it.
+        //     // Example: openEditProjectModal(project);
+        // });
+
+        deleteProjectBtn.addEventListener('click', async () => {
+            if (confirm('Are you sure you want to delete this project? This action cannot be undone.')) {
+                hideStatusMessage(errorMessage);
+                hideStatusMessage(successMessage);
+                try {
+                    const response = await fetch(`${API_BASE_URL}/projects/${currentProjectId}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.message || 'Failed to delete project.');
+                    }
+
+                    displayStatusMessage(successMessage, 'Project deleted successfully!', false);
+                    setTimeout(() => {
+                        window.location.href = '/projects'; // Redirect back to projects list
+                    }, 1500); // Give user time to see success message
+                } catch (error) {
+                    console.error('Error deleting project:', error);
+                    displayStatusMessage(errorMessage, `Error deleting project: ${error.message}`, true);
+                }
+            }
+        });
+
+        // --- Form Submissions (Add/Edit) ---
+        goalForm.addEventListener('submit', async (event) => {
             event.preventDefault();
+            const isEdit = !!goalIdInput.value;
+            const url = isEdit ? `${BASE_URL}/goals/update/${goalIdInput.value}` : `${BASE_URL}/goals/create`;
+            const method = isEdit ? 'PUT' : 'POST';
+
             const formData = new FormData(goalForm);
             const goalData = Object.fromEntries(formData.entries());
-            goalData.projectId = currentProjectId;
-            goalData._id = 'newmockgoal' + Date.now(); // Generate a unique ID for mock
-            goalData.assignedTo = allUsers.find(u => u._id === goalData.assignedTo); // Populate assignedTo for display
-
-            MOCK_GOALS.push(goalData); // Add to mock data
-            alert('Goal creation simulated: ' + JSON.stringify(goalData, null, 2));
-            goalForm.reset();
-            goalFormSection.classList.add('hidden');
-            renderGoals(MOCK_GOALS.filter(g => g.projectId === currentProjectId)); // Re-render goals
-            populateSelect(taskGoalSelect, MOCK_GOALS.filter(g => g.projectId === currentProjectId), '_id', 'title', '', true); // Update task goal dropdown
-        }
-
-        async function handleTaskFormSubmit(event) {
-            event.preventDefault();
-            const formData = new FormData(taskForm);
-            const taskData = Object.fromEntries(formData.entries());
-            taskData.projectId = currentProjectId;
-            taskData._id = 'newmocktask' + Date.now(); // Generate a unique ID for mock
-            taskData.assignedTo = allUsers.find(u => u._id === taskData.assignedTo); // Populate assignedTo for display
-            taskData.goalId = projectGoals.find(g => g._id === taskData.goalId) || null; // Populate goalId for display
-
-            MOCK_TASKS.push(taskData); // Add to mock data
-            alert('Task creation simulated: ' + JSON.stringify(taskData, null, 2));
-            taskForm.reset();
-            taskFormSection.classList.add('hidden');
-            renderTasks(MOCK_TASKS.filter(t => t.projectId === currentProjectId)); // Re-render tasks
-        }
-
-        async function handleProgressUpdateFormSubmit(event) {
-            event.preventDefault();
-            const formData = new FormData(progressUpdateForm);
-            const updateData = Object.fromEntries(formData.entries());
-            updateData.projectId = currentProjectId;
-            updateData._id = 'newmockupdate' + Date.now(); // Generate a unique ID for mock
-            updateData.date = new Date().toISOString(); // Set current date
-            updateData.updatedBy = allUsers.length > 0 ? allUsers[0] : { _id: 'mockuser_default', username: 'Default User' }; // Use first user or default mock
-
-            MOCK_PROGRESS_UPDATES.push(updateData); // Add to mock data
-            alert('Progress update simulated: ' + JSON.stringify(updateData, null, 2));
-            progressUpdateForm.reset();
-            progressUpdateFormSection.classList.add('hidden');
-            renderProgressUpdates(MOCK_PROGRESS_UPDATES.filter(u => u.projectId === currentProjectId)); // Re-render updates
-        }
-
-
-        // --- Initialization ---
-
-        /**
-         * Initializes the page by loading mock project details and related data.
-         */
-        async function initializePage() {
-            hideStatusMessage(errorMessage);
-            displayStatusMessage(loadingMessage, 'Loading project details...');
-            projectDetailsContent.classList.add('hidden');
-
-            const urlParams = new URLSearchParams(window.location.search);
-            currentProjectId = urlParams.get('id') || MOCK_PROJECT_DETAILS._id; // Use mock ID if no ID in URL
-
-            const project = await fetchProjectDetails(currentProjectId);
-            if (!project) {
-                displayStatusMessage(errorMessage, 'Mock project not found for the given ID.', true);
-                hideStatusMessage(loadingMessage);
-                return;
+            goalData.assignedTo = goalData.assignedTo === '' ? null : parseInt(goalData.assignedTo, 10);
+            goalData.dueDate = goalData.dueDate === '' ? null : goalData.dueDate;
+            goalData.projectId = currentProjectId; // Link goal to current project
+            if (goalData.assignedTo) {
+                try {
+                    const userResponse = await fetch(`${BASE_URL}/users/findOne/${goalData.assignedTo}`);
+                    if (!userResponse.ok) {
+                        throw new Error('Selected user does not exist');
+                    }
+                } catch (error) {
+                    displayStatusMessage(errorMessage, error.message, true);
+                    return;
+                }
             }
 
-            allUsers = MOCK_USERS; // Use mock users
-            projectGoals = MOCK_GOALS.filter(g => g.projectId === currentProjectId); // Filter mock goals for this project
+            try {
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(goalData)
+                });
 
-            renderProjectDetails(project);
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || `Failed to ${isEdit ? 'update' : 'create'} goal.`);
+                }
 
-            // Populate user dropdowns
-            populateSelect(goalAssignedToSelect, allUsers, '_id', 'username', '', true);
-            populateSelect(taskAssignedToSelect, allUsers, '_id', 'username', '', true);
-            populateSelect(taskGoalSelect, projectGoals, '_id', 'title', '', true);
+                displayStatusMessage(successMessage, `Goal ${isEdit ? 'updated' : 'created'} successfully!`);
+                hideAllForms();
+                fetchProjectDetails(currentProjectId); // Re-fetch all data to refresh lists
+            } catch (error) {
+                console.error(`Error ${isEdit ? 'updating' : 'creating'} goal:`, error);
+                displayStatusMessage(errorMessage, `Error ${isEdit ? 'updating' : 'creating'} goal: ${error.message}`, true);
+            }
+        });
 
-            // Render initial tab content (Goals)
-            renderGoals(projectGoals);
+        tasksList.addEventListener('click', async (event) => {
+            if (event.target.classList.contains('edit-button') && event.target.dataset.type === 'task') {
+                const taskId = event.target.dataset.id;
+                try {
+                    const response = await fetch(`${API_BASE_URL}/tasks/${taskId}`);
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.message || 'Failed to fetch task for editing.');
+                    }
+                    const task = await response.json();
+                    showForm(taskFormSection, true, task);
+                } catch (error) {
+                    console.error('Error fetching task for edit:', error);
+                    displayStatusMessage(errorMessage, `Error fetching task: ${error.message}`, true);
+                }
+            } else if (event.target.classList.contains('delete-button') && event.target.dataset.type === 'task') {
+                const taskId = event.target.dataset.id;
+                if (confirm('Are you sure you want to delete this task?')) {
+                    try {
+                        const response = await fetch(`${API_BASE_URL}/tasks/${taskId}`, { method: 'DELETE' });
+                        if (!response.ok) {
+                            const errorData = await response.json();
+                            throw new Error(errorData.message || 'Failed to delete task.');
+                        }
+                        displayStatusMessage(successMessage, 'Task deleted successfully!');
+                        fetchProjectDetails(currentProjectId);
+                    } catch (error) {
+                        console.error('Error deleting task:', error);
+                        displayStatusMessage(errorMessage, `Error deleting task: ${error.message}`, true);
+                    }
+                }
+            }
+        });
 
-            hideStatusMessage(loadingMessage);
+        taskForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const isEdit = !!taskIdInput.value;
+            const url = isEdit ? `${BASE_URL}/tasks/update/${taskIdInput.value}` : `${BASE_URL}/tasks/new`;
+            const method = isEdit ? 'PUT' : 'POST';
+
+            const formData = new FormData(taskForm);
+            const taskData = Object.fromEntries(formData.entries());
+            taskData.assignedTo = taskData.assignedTo === '' ? null : parseInt(taskData.assignedTo, 10);
+            taskData.goalId = taskData.goalId === '' ? null : taskData.goalId;
+            taskData.dueDate = taskData.dueDate === '' ? null : taskData.dueDate;
+            taskData.projectId = currentProjectId; // Link task to current project
+
+            try {
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(taskData)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || `Failed to ${isEdit ? 'update' : 'create'} task.`);
+                }
+
+                displayStatusMessage(successMessage, `Task ${isEdit ? 'updated' : 'created'} successfully!`);
+                hideAllForms();
+                fetchProjectDetails(currentProjectId); // Re-fetch all data to refresh lists
+            } catch (error) {
+                console.error(`Error ${isEdit ? 'updating' : 'creating'} task:`, error);
+                displayStatusMessage(errorMessage, `Error ${isEdit ? 'updating' : 'creating'} task: ${error.message}`, true);
+            }
+        });
+
+        goalsList.addEventListener('click', async (event) => {
+            if (event.target.classList.contains('edit-button') && event.target.dataset.type === 'goal') {
+                const goalId = event.target.dataset.id;
+                try {
+                    const response = await fetch(`${API_BASE_URL}/goals/${goalId}`);
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.message || 'Failed to fetch goal for editing.');
+                    }
+                    const goal = await response.json();
+                    showForm(goalFormSection, true, goal);
+                } catch (error) {
+                    console.error('Error fetching goal for edit:', error);
+                    displayStatusMessage(errorMessage, `Error fetching goal: ${error.message}`, true);
+                }
+            } else if (event.target.classList.contains('delete-button') && event.target.dataset.type === 'goal') {
+                const goalId = event.target.dataset.id;
+                if (confirm('Are you sure you want to delete this goal?')) {
+                    try {
+                        const response = await fetch(`${API_BASE_URL}/goals/${goalId}`, { method: 'DELETE' });
+                        if (!response.ok) {
+                            const errorData = await response.json();
+                            throw new Error(errorData.message || 'Failed to delete goal.');
+                        }
+                        displayStatusMessage(successMessage, 'Goal deleted successfully!');
+                        fetchProjectDetails(currentProjectId);
+                    } catch (error) {
+                        console.error('Error deleting goal:', error);
+                        displayStatusMessage(errorMessage, `Error deleting goal: ${error.message}`, true);
+                    }
+                }
+            }
+        });
+
+        progressUpdatesList.addEventListener('click', async (event) => {
+            if (event.target.classList.contains('edit-button') && event.target.dataset.type === 'progressUpdate') {
+                const updateId = event.target.dataset.id;
+                try {
+                    const response = await fetch(`${API_BASE_URL}/progress-updates/${updateId}`);
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.message || 'Failed to fetch progress update for editing.');
+                    }
+                    const update = await response.json();
+                    showForm(progressUpdateFormSection, true, update);
+                } catch (error) {
+                    console.error('Error fetching progress update for edit:', error);
+                    displayStatusMessage(errorMessage, `Error fetching update: ${error.message}`, true);
+                }
+            } else if (event.target.classList.contains('delete-button') && event.target.dataset.type === 'progressUpdate') {
+                const updateId = event.target.dataset.id;
+                if (confirm('Are you sure you want to delete this progress update?')) {
+                    try {
+                        const response = await fetch(`${API_BASE_URL}/progress-updates/${updateId}`, { method: 'DELETE' });
+                        if (!response.ok) {
+                            const errorData = await response.json();
+                            throw new Error(errorData.message || 'Failed to delete progress update.');
+                        }
+                        displayStatusMessage(successMessage, 'Progress update deleted successfully!');
+                        fetchProjectDetails(currentProjectId);
+                    } catch (error) {
+                        console.error('Error deleting progress update:', error);
+                        displayStatusMessage(errorMessage, `Error deleting update: ${error.message}`, true);
+                    }
+                }
+            }
+        });
+
+
+progressUpdateForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    
+    try {
+        const formData = new FormData(progressUpdateForm);
+        const description = formData.get('description');
+        
+        if (!description) {
+            displayStatusMessage(errorMessage, 'Description is required', true);
+            return;
+        }
+        let currentUserId;
+        const updatedBy = currentUserId || 1; // currentUserId should come from your auth context
+        
+        const response = await fetch(`${API_BASE_URL}/progress-updates`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                description: description,
+                projectId: currentProjectId,
+                updatedBy: updatedBy
+            })
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || 'Failed to create progress update');
         }
 
-        // Add Event Listeners
-        tabButtons.forEach(button => {
-            button.addEventListener('click', handleTabClick);
-        });
-
-        addGoalBtn.addEventListener('click', () => goalFormSection.classList.remove('hidden'));
-        cancelGoalFormBtn.addEventListener('click', () => goalFormSection.classList.add('hidden'));
-        goalForm.addEventListener('submit', handleGoalFormSubmit);
-
-        addTaskBtn.addEventListener('click', () => taskFormSection.classList.remove('hidden'));
-        cancelTaskFormBtn.addEventListener('click', () => taskFormSection.classList.add('hidden'));
-        taskForm.addEventListener('submit', handleTaskFormSubmit);
-
-        addProgressUpdateBtn.addEventListener('click', () => progressUpdateFormSection.classList.remove('hidden'));
-        cancelProgressUpdateFormBtn.addEventListener('click', () => progressUpdateFormSection.classList.add('hidden'));
-        progressUpdateForm.addEventListener('submit', handleProgressUpdateFormSubmit);
-
+        displayStatusMessage(successMessage, 'Progress update created successfully!');
+        hideAllForms();
+        fetchProjectDetails(currentProjectId);
+        
+    } catch (error) {
+        console.error('Error creating progress update:', error);
+        displayStatusMessage(errorMessage, error.message, true);
+    }
+});
+        // Handle back button
         backToProjectsBtn.addEventListener('click', () => {
-            window.location.href = '/myProjects'; // Go back to the main projects dashboard
+            window.location.href = '/projects';
         });
 
-        // Initialize on page load
-        window.onload = initializePage;
+        // Initial load
+        window.onload = () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const projectId = urlParams.get('id');
+            if (projectId) {
+                currentProjectId = projectId;
+                fetchProjectDetails(projectId);
+            } else {
+                displayStatusMessage(errorMessage, 'No project ID provided in URL.', true);
+                hideStatusMessage(loadingMessage);
+            }
+        };
     </script>
 </body>
 </html>

@@ -121,48 +121,64 @@
         </div>
     </div>
 
-    <script>
-        const loginForm = document.getElementById('loginForm');
-        const usernameInput = document.getElementById('username');
-        const passwordInput = document.getElementById('password');
-        const loginMessage = document.getElementById('loginMessage');
-        const signupButton = document.querySelector('.signup-button')
-        // Hardcoded credentials
-        const VALID_USERNAME = 'hilal';
-        const VALID_PASSWORD = 'pass123';
-        signupButton.addEventListener('click',(e)=>{
-            e.preventDefault();
+<script>
+    const loginForm = document.getElementById('loginForm');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const loginMessage = document.getElementById('loginMessage');
+    const signupButton = document.querySelector('.signup-button');
 
-            window.location.href = '/signup';
-        })
-        loginForm.addEventListener('submit', (event) => {
-            event.preventDefault(); // Prevent default form submission
+    signupButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = '/signup';
+    });
 
-            const username = usernameInput.value;
-            const password = passwordInput.value;
+    loginForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
 
-            if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+        const username = usernameInput.value;
+        const password = passwordInput.value;
+
+        try {
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username, password })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
                 // Successful login
-                loginMessage.textContent = 'Login successful! Redirecting...';
+                loginMessage.textContent = result.message || 'Login successful!';
                 loginMessage.classList.remove('error-message');
                 loginMessage.classList.add('active');
-                loginMessage.style.backgroundColor = '#dcfce7'; /* Green background for success */
-                loginMessage.style.borderColor = '#10b981'; /* Green border */
-                loginMessage.style.color = '#166534'; /* Darker green text */
+                loginMessage.style.backgroundColor = '#dcfce7'; // Success green
+                loginMessage.style.borderColor = '#10b981';
+                loginMessage.style.color = '#166534';
 
-                // Redirect to the projects page after a short delay
                 setTimeout(() => {
                     window.location.href = '/myProjects';
-                }, 1500); // 1.5 second delay
+                }, 1500);
             } else {
                 // Failed login
-                loginMessage.textContent = 'Invalid username or password.';
+                loginMessage.textContent = result.message || 'Invalid username or password.';
                 loginMessage.classList.add('error-message', 'active');
-                loginMessage.style.backgroundColor = ''; // Reset to default error color
-                loginMessage.style.borderColor = '';
-                loginMessage.style.color = '';
+                loginMessage.style.backgroundColor = '#ffebee'; // Red background
+                loginMessage.style.borderColor = '#ef5350';
+                loginMessage.style.color = '#c62828';
             }
-        });
-    </script>
+        } catch (error) {
+            loginMessage.textContent = 'Network or server error.';
+            loginMessage.classList.add('error-message', 'active');
+            loginMessage.style.backgroundColor = '#ffebee';
+            loginMessage.style.borderColor = '#ef5350';
+            loginMessage.style.color = '#c62828';
+            console.error('Login request failed:', error);
+        }
+    });
+</script>
 </body>
 </html>
