@@ -89,6 +89,9 @@ app.get('/myTasks', (req, res) => {
 // Authentication Endpoints
 app.post('/api/login', async (req, res) => {
     const { username, password } = req.body;
+    console.log(username)
+    console.log(password)
+
     let connection;
 
     try {
@@ -101,7 +104,7 @@ app.post('/api/login', async (req, res) => {
         }
 
         const user = rows[0];
-        // const isMatch = await bcrypt.compare(password, user.password);
+        console.log(user);
         const isMatch = password === user.password
         if (!isMatch) {
             return res.status(401).json({ message: 'Invalid username or password.' });
@@ -1922,7 +1925,41 @@ app.delete('/api/progress-updates/:id', async (req, res) => {
         if (connection) connection.release();
     }
 });
+app.get('/reports', async (req, res) => {
+    try {
+        // Fetch completed projects count
+        const [completedProjectsResult] = await pool.query(
+            "SELECT COUNT(*) AS completedProjects FROM projects WHERE status = 'Completed';"
+        );
+        const completedProjects = completedProjectsResult[0].completedProjects;
 
+        // Fetch completed goals and who completed them
+        const [completedGoalsResult] = await pool.query(
+            `SELECT g.title AS goalTitle, u.username AS completedBy
+             FROM goals g
+             JOIN users u ON g.assignedTo = u.id
+             WHERE g.status = 'Completed';`
+        );
+        const completedGoals = completedGoalsResult;
+
+        // Fetch completed tasks count
+        const [completedTasksResult] = await pool.query(
+            "SELECT COUNT(*) AS completedTasks FROM tasks WHERE status = 'Done';"
+        );
+        const completedTasks = completedTasksResult[0].completedTasks;
+
+        // Render the EJS page with the fetched data
+        res.render('reports', {
+            completedProjects,
+            completedGoals,
+            completedTasks
+        });
+
+    } catch (error) {
+        console.error('Error fetching report data:', error);
+        res.status(500).send('Error generating report.');
+    }
+});
 app.listen(port, () => {
     console.log(`Server running on http://localhost:${port}`);
 });
