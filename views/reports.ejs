@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Management Reports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #2c3e50;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            padding: 1.5rem 1rem;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            z-index: 999;
+            overflow-y: auto;
+        }
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .sidebar-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ecf0f1;
+        }
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+        .sidebar-menu li {
+            margin-bottom: 0.75rem;
+        }
+        .sidebar-link {
+            display: block;
+            padding: 0.8rem 1rem;
+            border-radius: 0.5rem;
+            color: #ecf0f1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .sidebar-link:hover {
+            background-color: #34495e;
+            color: #ffffff;
+        }
+        .sidebar-link.active {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+        }
+        .main-content-wrapper {
+            margin-left: 250px;
+            flex-grow: 1;
+            padding: 1rem;
+            box-sizing: border-box;
+            width: calc(100% - 250px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 72rem;
+            box-sizing: border-box;
+            position: relative;
+        }
+        .main-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 2rem;
+        }
+        
+        .report-section {
+            background-color: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .report-section h2 {
+            color: #0056b3;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #a7d9f7;
+            padding-bottom: 10px;
+        }
+        .report-section p {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        .print-button {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+            padding: 12px 25px;
+            background-color: #006884;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 104, 132, 0.3);
+        }
+        .print-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* select component */
+        .project-select {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: 1px solid #a7d9f7;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        /* Print-specific styles */
+        @media print {
+            body { background-color: #fff; margin: 0; padding: 0; }
+            .sidebar, .print-button, .project-selection-section { display: none; }
+            .main-content-wrapper { margin-left: 0; width: 100%; padding: 0; }
+            .container { box-shadow: none; margin: 0; padding: 0; max-width: none; width: 100%; }
+            .report-section { box-shadow: none; border: 1px solid #eee; page-break-inside: avoid; }
+            h1, h2, p { color: #000 !important; }
+            table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+            th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+            th { background-color: #f2f2f2; }
+        }
+        /* Mobile responsive adjustments for sidebar */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1rem;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                flex-direction: row;
+                justify-content: space-around;
+                flex-wrap: wrap;
+            }
+            .sidebar-header { display: none; }
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+            .sidebar-menu li { margin: 0.25rem; }
+            .sidebar-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.85rem;
+            }
+            .main-content-wrapper {
+                margin-left: 0;
+                width: 100%;
+                padding-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">Trackify</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/myProjects" class="sidebar-link">Projects</a></li>
+            <li><a href="/users" class="sidebar-link">Team Members</a></li>
+            <li><a href="/myGoals" class="sidebar-link">Goals</a></li>
+            <li><a href="/myTasks" class="sidebar-link">Tasks</a></li>
+            <li><a href="/reports" class="sidebar-link active">Reports</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content-wrapper">
+        <div class="container">
+            <h1 id="report-main-heading" class="main-heading">Project Reports</h1>
+
+            <!-- Project Selection Card -->
+            <div class="report-section project-selection-section">
+                <h2>Select a Project</h2>
+                <div id="project-selection-message" style="margin-bottom: 10px; font-size: 0.9rem;"></div>
+                <select id="project-selector" class="project-select">
+                    <option value="">-- Select a Project --</option>
+                </select>
+            </div>
+
+            <div id="report-content" class="hidden">
+                <div id="report-summary-section" class="report-section">
+                    <h2>Summary</h2>
+                    <p><strong>Total Goals:</strong> <span id="total-goals">0</span></p>
+                    <p><strong>Completed Goals:</strong> <span id="completed-goals">0</span></p>
+                    <p><strong>Total Tasks:</strong> <span id="total-tasks">0</span></p>
+                    <p><strong>Completed Tasks:</strong> <span id="completed-tasks">0</span></p>
+                </div>
+
+                <div id="project-team-section" class="report-section">
+                    <h2>Project Team Members</h2>
+                    <div id="team-members-list">
+
+                    </div>
+                </div>
+
+                <div id="report-goals-section" class="report-section">
+                    <h2>Goals Details</h2>
+                    <div id="goals-table-container">
+
+                    </div>
+                </div>
+
+                <button class="print-button" onclick="window.print()">Print Report</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE_URL = 'http://localhost:3000';
+        
+        // DOM Elements
+        const projectSelector = document.getElementById('project-selector');
+        const reportMainHeading = document.getElementById('report-main-heading');
+        const reportContent = document.getElementById('report-content');
+        const projectSelectionMessage = document.getElementById('project-selection-message');
+
+        // Report section elements
+        const totalGoalsSpan = document.getElementById('total-goals');
+        const completedGoalsSpan = document.getElementById('completed-goals');
+        const totalTasksSpan = document.getElementById('total-tasks');
+        const completedTasksSpan = document.getElementById('completed-tasks');
+        const teamMembersListDiv = document.getElementById('team-members-list');
+        const goalsTableContainerDiv = document.getElementById('goals-table-container');
+
+        // Utility function to show/hide and display messages
+        function showMessage(container, message, isError = false) {
+            container.textContent = message;
+            container.style.color = isError ? '#991b1b' : '#10b981';
+        }
+
+        // Function to fetch all projects and populate the selector
+        async function fetchAndPopulateProjects() {
+            showMessage(projectSelectionMessage, 'Loading projects...');
+            projectSelector.innerHTML = '<option value="">Loading...</option>';
+            try {
+                const response = await fetch(`${API_BASE_URL}/allProjects`);
+                if (!response.ok) throw new Error('Failed to fetch projects.');
+                const projects = await response.json();
+                
+                projectSelector.innerHTML = '<option value="">-- Select a Project --</option>';
+                if (projects.length === 0) {
+                    projectSelector.innerHTML += '<option disabled>No projects found</option>';
+                    showMessage(projectSelectionMessage, 'No projects available.', true);
+                } else {
+                    projects.forEach(project => {
+                        const option = document.createElement('option');
+                        option.value = project.id;
+                        option.textContent = project.name;
+                        projectSelector.appendChild(option);
+                    });
+                    projectSelectionMessage.textContent = '';
+                }
+            } catch (error) {
+                console.error('Error fetching projects:', error);
+                showMessage(projectSelectionMessage, `Error: ${error.message}`, true);
+            }
+        }
+        
+        // Function to generate the report for a specific project
+        async function generateReport(projectId) {
+            reportContent.classList.add('hidden');
+            reportMainHeading.textContent = 'Generating Report...';
+
+            if (!projectId) {
+                reportMainHeading.textContent = 'Project Reports';
+                return;
+            }
+
+            try {
+                // Fetches data for the selected project
+                const projectResponse = await fetch(`${API_BASE_URL}/projects/findOne/${projectId}`);
+                if (!projectResponse.ok) throw new Error('Failed to fetch project details.');
+                const project = await projectResponse.json();
+
+                const goalsResponse = await fetch(`${API_BASE_URL}/goals/findone`); // Fetches all goals
+                if (!goalsResponse.ok) throw new Error('Failed to fetch goals.');
+                const allGoals = await goalsResponse.json();
+                const projectGoals = allGoals.filter(goal => goal.projectId && goal.projectId.id === parseInt(projectId, 10));
+
+                const tasksResponse = await fetch(`${API_BASE_URL}/tasks/find`); // Fetches all tasks
+                if (!tasksResponse.ok) throw new Error('Failed to fetch tasks.');
+                const allTasks = await tasksResponse.json();
+                const projectTasks = allTasks.filter(task => task.projectId && task.projectId.id === parseInt(projectId, 10));
+                
+                const usersResponse = await fetch(`${API_BASE_URL}/allUsers`); // Fetches all users
+                if (!usersResponse.ok) throw new Error('Failed to fetch users.');
+                const allUsers = await usersResponse.json();
+
+                // Gets users associated with this project (manager + team members + assigned to goals/tasks)
+                const projectUserIds = new Set();
+                if (project.manager) {
+                    projectUserIds.add(project.manager.id);
+                }
+                project.teamMembers.forEach(member => projectUserIds.add(member.id));
+                projectGoals.forEach(goal => {
+                    if (goal.assignedTo) {
+                        projectUserIds.add(goal.assignedTo.id);
+                    }
+                });
+                projectTasks.forEach(task => {
+                    if (task.primaryAssignedTo) {
+                        projectUserIds.add(task.primaryAssignedTo.id);
+                    }
+                });
+
+                const projectUsers = allUsers.filter(user => projectUserIds.has(user.id));
+                
+                // Updates the UI with the fetched data
+                reportMainHeading.textContent = `${project.name} - Project Report`;
+
+                // Summary Section
+                const totalTasksCount = projectTasks.length;
+                const completedTasksCount = projectTasks.filter(t => t.status === 'Done').length;
+                const totalGoalsCount = projectGoals.length;
+                const completedGoalsCount = projectGoals.filter(g => g.status === 'Completed').length;
+
+                totalGoalsSpan.textContent = totalGoalsCount;
+                completedGoalsSpan.textContent = completedGoalsCount;
+                totalTasksSpan.textContent = totalTasksCount;
+                completedTasksSpan.textContent = completedTasksCount;
+                
+                // Goals Details Section
+                goalsTableContainerDiv.innerHTML = '';
+                if (projectGoals.length > 0) {
+                    const goalsTable = document.createElement('table');
+                    goalsTable.className = 'w-full border-collapse mt-4';
+                    goalsTable.innerHTML = `
+                        <thead>
+                            <tr class="bg-blue-100">
+                                <th class="py-2 px-4 border border-blue-200 text-left">Goal Title</th>
+                                <th class="py-2 px-4 border border-blue-200 text-left">Status</th>
+                                <th class="py-2 px-4 border border-blue-200 text-left">Assigned To</th>
+                                <th class="py-2 px-4 border border-blue-200 text-left">Due Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${projectGoals.map(goal => `
+                                <tr class="even:bg-blue-50 odd:bg-white">
+                                    <td class="py-2 px-4 border border-blue-200">${goal.title}</td>
+                                    <td class="py-2 px-4 border border-blue-200">${goal.status}</td>
+                                    <td class="py-2 px-4 border border-blue-200">${goal.assignedTo ? goal.assignedTo.username : 'N/A'}</td>
+                                    <td class="py-2 px-4 border border-blue-200">${goal.dueDate || 'N/A'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    `;
+                    goalsTableContainerDiv.appendChild(goalsTable);
+                } else {
+                    goalsTableContainerDiv.innerHTML = '<p>No goals found for this project.</p>';
+                }
+
+                // Team Members Section
+                teamMembersListDiv.innerHTML = '';
+                if (projectUsers.length > 0) {
+                    teamMembersListDiv.innerHTML = `
+                        <table class="w-full border-collapse mt-4">
+                            <thead>
+                                <tr class="bg-blue-100">
+                                    <th class="py-2 px-4 border border-blue-200 text-left">Username</th>
+                                    <th class="py-2 px-4 border border-blue-200 text-left">Email</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${projectUsers.map(user => `
+                                    <tr class="even:bg-blue-50 odd:bg-white">
+                                        <td class="py-2 px-4 border border-blue-200">${user.username}</td>
+                                        <td class="py-2 px-4 border border-blue-200">${user.email}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                } else {
+                    teamMembersListDiv.innerHTML = '<p>No team members associated with tasks or goals in this project.</p>';
+                }
+
+                reportContent.classList.remove('hidden');
+
+            } catch (error) {
+                console.error('Error generating report:', error);
+                reportMainHeading.textContent = 'Project Reports';
+                reportContent.innerHTML = '<div class="report-section" style="background-color: #fce7f3; color: #881337;"><h2 class="text-red-800">Error</h2><p>Failed to load report data. Please try again.</p></div>';
+                reportContent.classList.remove('hidden');
+            }
+        }
+
+        // Event Listeners
+        projectSelector.addEventListener('change', (event) => {
+            const projectId = event.target.value;
+            generateReport(projectId);
+        });
+
+        // Initialize on page load
+        window.onload = () => {
+            fetchAndPopulateProjects();
+        };
+    </script>
+</body>
+</html>
